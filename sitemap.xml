@@ -67,6 +67,36 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://arc-kang.github.io/calc-hub/jeonse-ratio.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://arc-kang.github.io/calc-hub/brokerage-fee.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://arc-kang.github.io/calc-hub/loan-interest.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://arc-kang.github.io/calc-hub/dsr-calc.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://arc-kang.github.io/calc-hub/acquisition-tax.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://arc-kang.github.io/calc-hub/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>

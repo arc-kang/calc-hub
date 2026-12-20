@@ -307,7 +307,7 @@ input[type="range"]{width:100%; accent-color:var(--accent)}
 
 /* 푸터 */
 .site-footer{margin-top:36px; background:#0b1a31; color:#a9bad2; font-size:13.5px}
-.footer-inner{padding:34px 0 26px; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:24px}
+.footer-inner{padding:34px 0 26px; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr .85fr; gap:22px}
 .site-footer .fbrand{display:flex; align-items:center; gap:10px; font-weight:800; color:#fff; font-size:16px; margin-bottom:10px}
 .site-footer .fbrand img{width:28px; height:28px}
 .site-footer p{line-height:1.7; font-size:13px; margin:0}
