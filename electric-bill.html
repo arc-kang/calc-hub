@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전기요금 누진제 계산기 (2026년 4분기 요금) — 저압·고압·계절·할인 반영 | 생활·돈 계산기</title>
+<meta name="description" content="한전 주택용 전기요금을 누진 구간별로 계산합니다. 저압·고압, 여름·겨울·기타계절, 기후환경요금 9원, 연료비조정단가 +5원, 부가세 10%, 전력산업기반기금 2.7%, 대가족·복지할인까지 한 번에 계산하세요.">
+<meta name="keywords" content="전기요금 계산기, 전기세 계산기, 누진제 계산기, 한전 주택용 전기요금, 슈퍼유저 요금, 기후환경요금, 연료비조정단가, 대가족 할인">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arc-kang.github.io/calc-hub/electric-bill.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·돈 계산기">
+<meta property="og:title" content="전기요금 누진제 계산기 — 2026년 4분기 요금 기준">
+<meta property="og:description" content="저압·고압, 계절별 누진 구간, 기후환경요금·연료비조정·부가세·기금, 대가족·복지할인까지 반영한 주택용 전기요금 계산기.">
+<meta property="og:url" content="https://arc-kang.github.io/calc-hub/electric-bill.html">
+<meta property="og:image" content="https://arc-kang.github.io/calc-hub/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1c36">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE_HEAD -->
+<!-- Google AdSense: 사이트 승인 후 위 ADSENSE_HEAD 자리에 애드센스 스크립트를 넣고, 각 ADSENSE_SLOT_RESULT 위치에 광고 단위를 배치하세요. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "전기요금 누진제 계산기",
+      "url": "https://arc-kang.github.io/calc-hub/electric-bill.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "한국전력 주택용 전기요금을 저압·고압, 계절별 누진 구간, 기후환경요금, 연료비조정요금, 부가세, 전력산업기반기금, 복지·대가족 할인까지 반영해 계산하는 무료 도구"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://arc-kang.github.io/calc-hub/"},
+        {"@type": "ListItem", "position": 2, "name": "난방비·공과금", "item": "https://arc-kang.github.io/calc-hub/#calculators"},
+        {"@type": "ListItem", "position": 3, "name": "전기요금 누진제 계산기", "item": "https://arc-kang.github.io/calc-hub/electric-bill.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "400kWh에서 401kWh로 넘어가면 왜 요금이 확 뛰나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본요금이 그달 전체 사용량이 속한 구간의 금액으로 한 번에 정해지기 때문입니다. 주택용 저압은 400kWh를 넘으면 기본요금이 1,600원에서 7,300원으로 5,700원 오르고, 401번째 1kWh에는 3단계 단가 307.3원과 세금이 붙습니다. 그래서 400kWh에서 401kWh로 1kWh 늘 때 부가세·기금까지 포함해 약 6,780원이 늘어납니다."}},
+        {"@type": "Question", "name": "겨울에만 적용되는 슈퍼유저 요금이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 12월~2월과 7월~8월에 한 달 사용량이 1,000kWh를 넘으면 1,000kWh 초과분에 슈퍼유저 요금이 붙습니다. 주택용 저압은 kWh당 736.2원, 고압은 593.3원입니다. 봄·가을(1~6월, 9~11월)에는 슈퍼유저 요금이 없습니다."}},
+        {"@type": "Question", "name": "아파트는 저압인가요, 고압인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아파트 단지 전체가 한전과 고압으로 계약해 각 세대에 나눠 주는 경우가 많아 주택용 고압 요금이 적용됩니다. 다만 단지마다 다르므로 전기요금 고지서의 계약 종별이나 관리사무소에서 확인하는 것이 정확합니다. 고압은 저압보다 기본요금과 kWh당 단가가 낮습니다."}},
+        {"@type": "Question", "name": "대가족·복지할인은 자동으로 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "자동 적용되지 않습니다. 한전ON(online.kepco.co.kr), 고객센터 123, 행정복지센터, 한전 사업소 중 한 곳에 신청해야 다음 청구부터 적용됩니다. 5인 이상 대가족·자녀 3명 이상·출산가구는 전기요금의 30%(월 16,000원 한도)를 할인받습니다."}},
+        {"@type": "Question", "name": "TV 수신료도 전기요금에 함께 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "2025년 11월 고지서부터 KBS TV 수신료(월 2,500원)가 전기요금과 함께 청구됩니다. 이 계산기의 전기요금에는 TV 수신료를 넣지 않았으므로, 실제 납부액은 계산 결과보다 2,500원가량 많을 수 있습니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="생활·돈 계산기 홈">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>생활·돈 계산기<small>2026년 12월 요금 기준</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="index.html#pay">급여·세금</a>
+      <a href="gas-bill.html">가스비</a>
+      <a href="electric-bill.html" aria-current="page">전기요금</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container page-head">
+    <nav class="crumbs" aria-label="경로">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span>
+      <span>난방비·공과금</span><span aria-hidden="true">›</span>
+      <span aria-current="page">전기요금 누진제 계산기</span>
+    </nav>
+    <h1>전기요금 누진제 계산기</h1>
+    <p class="lead">한 달 사용량(kWh)을 넣으면 한전 주택용 전기요금을 누진 구간별로 계산합니다. 저압·고압, 계절별 구간, 기후환경요금·연료비조정요금·부가세·전력산업기반기금, 대가족·복지할인까지 한 번에 확인하세요. 2026년 4분기(10~12월) 연료비조정단가 +5.0원/kWh 반영입니다.</p>
+    <div class="badges">
+      <span class="badge orange">⚡ 2026년 4분기 요금 기준</span>
+      <span class="badge">저압 120.0 / 214.6 / 307.3원·kWh</span>
+      <span class="badge">연료비조정 +5.0원 · 기금 2.7%</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <section class="panel" aria-labelledby="p1-title">
+          <h2 class="panel-title" id="p1-title"><span class="num">1</span> 계약·계절·사용량 입력</h2>
+
+          <div class="field">
+            <span class="field-label">계약 종류</span>
+            <div class="seg wide" role="radiogroup" aria-label="계약 종류">
+              <label><input type="radio" name="ctype" value="low" checked><span>주택용 저압 (일반 가구)</span></label>
+              <label><input type="radio" name="ctype" value="high"><span>주택용 고압 (아파트 단지 등)</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">계절 (검침월 기준</span>
+            <div class="seg wide" role="radiogroup" aria-label="계절">
+              <label><input type="radio" name="season" value="winter" checked><span>겨울 (12~2월)</span></label>
+              <label><input type="radio" name="season" value="springfall"><span>봄·가을 (3~6, 9~11월)</span></label>
+              <label><input type="radio" name="season" value="summer"><span>여름 (7~8월)</span></label>
+            </div>
+            <span class="hint">여름(7~8월)은 1단계 300kWh·2단계 450kWh로 구간이 넓어집니다. 겨울(12~2월)은 구간이 그대로지만 1,000kWh 초과분에 슈퍼유저 요금이 붙습니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="usage">한 달 사용량</label>
+            <div class="input-wrap has-suffix">
+              <input id="usage" type="number" inputmode="decimal" min="0" step="1" value="350" aria-describedby="usage-hint">
+              <span class="suffix">kWh</span>
+            </div>
+            <span class="hint" id="usage-hint">고지서의 ‘사용량’ 칸에 적힌 kWh를 넣으세요.</span>
+            <div class="btn-row" role="group" aria-label="자주 쓰는 사용량">
+              <button type="button" class="btn sm" data-kwh="200">200kWh</button>
+              <button type="button" class="btn sm" data-kwh="300">300kWh</button>
+              <button type="button" class="btn sm" data-kwh="350">350kWh</button>
+              <button type="button" class="btn sm" data-kwh="400">400kWh</button>
+              <button type="button" class="btn sm" data-kwh="500">500kWh</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="discount">복지·대가족 할인 (신청한 경우)</label>
+            <div class="input-wrap">
+              <select id="discount">
+                <option value="none">할인 없음</option>
+                <option value="family">대가족(5인 이상)·자녀 3명 이상·출산가구 — 30%, 월 16,000원 한도</option>
+                <option value="basic_med">기초생활수급(생계·의료급여) — 월 16,000원 (여름 20,000원)</option>
+                <option value="basic_hous">기초생활수급(주거·교육급여) — 월 10,000원 (여름 12,000원)</option>
+                <option value="near_poor">차상위계층 — 월 8,000원 (여름 10,000원)</option>
+                <option value="disabled">심한 장애인·1~3급 상이유공자·독립유공자 — 월 16,000원 (여름 20,000원)</option>
+                <option value="lifesupport">생명유지장치(산소발생기·인공호흡기) — 30% (한도 없음)</option>
+                <option value="welfare">사회복지시설 — 30% (한도 없음)</option>
+              </select>
+            </div>
+            <label class="check" id="comboWrap" style="margin-top:10px;" hidden>
+              <input type="checkbox" id="combo">
+              <span>수급자·차상위 감액에 이어 대가족·다자녀·출산 30% 할인도 함께 적용 (약관상 중복 가능 조합)</span>
+            </label>
+            <span class="hint">할인은 청구금액(부가세·기금 포함)에서 차감하는 방식으로 계산했습니다. 실제 고지서는 검침일 수에 따라 한도를 일할 계산할 수 있습니다.</span>
+          </div>
+
+          <details class="panel" style="margin-top:6px;padding:16px 18px;box-shadow:none;background:var(--surface-2);">
+            <summary style="cursor:pointer;font-weight:800;color:var(--ink);font-size:14.5px;">단가·요금표 직접 수정 (고급)</summary>
+            <p class="hint" style="margin:8px 0 12px;">요금이 개정되면 여기서 바꿔 계산하세요. 계약 종류를 바꾸면 기본값으로 되돌아갑니다.</p>
+            <div class="field-row-3">
+              <div class="field"><label for="r0">1단계 기본요금(원)</label><div class="input-wrap"><input id="r0" type="number" inputmode="numeric" step="10" value="910"></div></div>
+              <div class="field"><label for="r1">1단계 전력량요금(원/kWh)</label><div class="input-wrap"><input id="r1" type="number" inputmode="decimal" step="0.1" value="120.0"></div></div>
+              <div class="field"><label for="r2">슈퍼유저 단가(원/kWh)</label><div class="input-wrap"><input id="r2" type="number" inputmode="decimal" step="0.1" value="736.2"></div></div>
+              <div class="field"><label for="r3">2단계 기본요금(원)</label><div class="input-wrap"><input id="r3" type="number" inputmode="numeric" step="10" value="1600"></div></div>
+              <div class="field"><label for="r4">2단계 전력량요금(원/kWh)</label><div class="input-wrap"><input id="r4" type="number" inputmode="decimal" step="0.1" value="214.6"></div></div>
+              <div class="field"><label for="r5">기후환경요금(원/kWh)</label><div class="input-wrap"><input id="r5" type="number" inputmode="decimal" step="0.1" value="9.0"></div></div>
+              <div class="field"><label for="r6">3단계 기본요금(원)</label><div class="input-wrap"><input id="r6" type="number" inputmode="numeric" step="10" value="7300"></div></div>
+              <div class="field"><label for="r7">3단계 전력량요금(원/kWh)</label><div class="input-wrap"><input id="r7" type="number" inputmode="decimal" step="0.1" value="307.3"></div></div>
+              <div class="field"><label for="r8">연료비조정단가(원/kWh)</label><div class="input-wrap"><input id="r8" type="number" inputmode="decimal" step="0.1" value="5.0"></div></div>
+              <div class="field"><label for="r9">부가가치세(%)</label><div class="input-wrap"><input id="r9" type="number" inputmode="decimal" step="0.1" value="10"></div></div>
+              <div class="field"><label for="r10">전력산업기반기금(%)</label><div class="input-wrap"><input id="r10" type="number" inputmode="decimal" step="0.1" value="2.7"></div></div>
+            </div>
+          </details>
+
+          <div class="note">
+            <span aria-hidden="true">🔒</span>
+            <span>입력한 값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-col" aria-live="polite">
+        <div class="result-card">
+          <div class="result-label" id="resLabel">예상 전기요금 (부가세·기금 포함)</div>
+          <div class="result-value" id="resTotal">–<small>원</small></div>
+          <div class="result-sub" id="resSub">사용량을 입력하세요.</div>
+          <div class="result-rows">
+            <div class="result-row"><span>기본요금</span><b id="resBase">–</b></div>
+            <div class="result-row"><span>전력량요금</span><b id="resPower">–</b></div>
+            <div class="result-row"><span>기후환경 + 연료비조정</span><b id="resEtc">–</b></div>
+            <div class="result-row"><span>부가세 + 기반기금</span><b id="resTax">–</b></div>
+            <div class="result-row hl"><span>1kWh 더 쓰면</span><b id="resMarginal">–</b></div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <h3>계산 내역</h3>
+          <table class="btable">
+            <caption style="position:absolute;left:-9999px;">전기요금 계산 내역</caption>
+            <tbody>
+              <tr><td>기본요금<span class="sub" id="bdBaseSub">–</span></td><td id="bdBase">–</td></tr>
+              <tr><td>전력량요금<span class="sub" id="bdPowerSub">–</span></td><td id="bdPower">–</td></tr>
+              <tr><td>기후환경요금<span class="sub" id="bdClimateSub">–</span></td><td id="bdClimate">–</td></tr>
+              <tr><td>연료비조정요금<span class="sub" id="bdFuelSub">–</span></td><td id="bdFuel">–</td></tr>
+              <tr><td><b>전기요금계</b></td><td id="bdEnergy">–</td></tr>
+              <tr><td>부가가치세<span class="sub" id="bdVatSub">–</span></td><td id="bdVat">–</td></tr>
+              <tr><td>전력산업기반기금<span class="sub" id="bdFundSub">–</span></td><td id="bdFund">–</td></tr>
+              <tr><td><b>청구금액</b><span class="sub">10원 미만 버림</span></td><td id="bdBill">–</td></tr>
+              <tr class="minus" id="bdDiscRow" hidden><td>할인<span class="sub" id="bdDiscSub">–</span></td><td id="bdDisc">–</td></tr>
+              <tr class="total"><td>최종 납부액</td><td id="bdFinal">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="breakdown">
+          <h3>누진 구간별 사용 비율</h3>
+          <div id="tierMeters"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADSENSE_SLOT_RESULT -->
+  <div class="ad-slot" data-ad-slot="result"></div>
+
+  <article class="container prose">
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>주택용 전기요금 계산 공식 — 4가지 항목과 2가지 부담금</h2>
+      <p>주택용 전기요금은 ‘기본요금 + 전력량요금 + 기후환경요금 + 연료비조정요금’을 더한 <strong>전기요금계</strong>를 먼저 만들고, 여기에 <strong>부가가치세 10%</strong>와 <strong>전력산업기반기금 2.7%</strong>를 얹어 청구합니다. 이때 전력량요금만 누진 구간별로 단가가 달라지고, 기본요금은 그달 사용량이 속한 가장 높은 구간의 금액 하나만 붙습니다.</p>
+      <pre class="formula">기본요금    = 사용량이 속한 구간의 정액 (1개만)
+전력량요금  = Σ (구간별 사용량 × 구간별 단가)
+기후환경요금 = 사용량 × 9.0원/kWh
+연료비조정요금 = 사용량 × 연료비조정단가 (2026년 4분기 +5.0원)
+전기요금계  = 기본요금 + 전력량요금 + 기후환경요금 + 연료비조정요금
+부가가치세  = 전기요금계 × 10% (원 미만 반올림)
+기반기금    = 전기요금계 × 2.7% (10원 미만 버림)
+청구금액    = (전기요금계 + 부가가치세 + 기반기금) → 10원 미만 버림</pre>
+      <p>누진 구간은 <strong>계절에 따라 경계가 달라집니다.</strong> 7~8월 하계에는 1단계 300kWh 이하, 2단계 450kWh 이하로 넓어지고, 그 밖의 달(1~6월, 9~12월)은 1단계 200kWh 이하, 2단계 400kWh 이하입니다. 흔히 ‘겨울 요금이 더 비싸다’고 느끼는 이유는 단가 자체가 아니라, 겨울(12~2월)에는 여름처럼 구간이 넓어지지 않는데 난방으로 사용량이 늘고, 게다가 1,000kWh를 넘으면 12~2월과 7~8월에만 적용되는 <strong>슈퍼유저 요금</strong>이 초과분에 붙기 때문입니다.</p>
+      <h3>350kWh를 쓴 집의 계산 예시 (주택용 저압 · 겨울)</h3>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td>① 기본요금</td><td>350kWh는 2단계(201~400kWh) → 그 구간 기본요금 하나</td><td class="num">1,600원</td></tr>
+            <tr><td>② 전력량요금</td><td>200kWh × 120.0원 = 24,000원 · 150kWh × 214.6원 = 32,190원</td><td class="num">56,190원</td></tr>
+            <tr><td>③ 기후환경요금</td><td>350kWh × 9.0원</td><td class="num">3,150원</td></tr>
+            <tr><td>④ 연료비조정요금</td><td>350kWh × +5.0원</td><td class="num">1,750원</td></tr>
+            <tr><td><b>⑤ 전기요금계</b></td><td>① + ② + ③ + ④</td><td class="num"><b>62,690원</b></td></tr>
+            <tr><td>⑥ 부가가치세</td><td>62,690원 × 10%</td><td class="num">6,269원</td></tr>
+            <tr><td>⑦ 전력산업기반기금</td><td>62,690원 × 2.7% = 1,692.6원 → 10원 미만 버림</td><td class="num">1,690원</td></tr>
+            <tr><td><b>⑧ 청구금액</b></td><td>62,690 + 6,269 + 1,690 = 70,649원 → 10원 미만 버림</td><td class="num"><b>70,640원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>여기서 1kWh를 더 써서 351kWh가 되면 3단계가 아니라 여전히 2단계 구간이므로, 214.6원과 기후·연료 14원, 세금까지 약 <strong>258원</strong>이 늘어납니다. 반면 400kWh에서 401kWh가 되는 순간에는 기본요금이 1,600원에서 7,300원으로 오르면서 부담이 약 <strong>6,780원</strong>이나 뛰어오릅니다. 이른바 ‘400 경계’입니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>2026년 4분기 주택용 전기요금표 (10~12월 적용)</h2>
+      <p>한전 주택용 기본요금과 전력량요금은 2023년 11월 9일 적용분이 그대로 쓰이고 있고, 2026년 4분기 연료비조정단가는 kWh당 +5.0원으로 동결되었습니다. 한전이 산정한 필요 조정단가는 +7.3원이었지만 조정 범위(±5원) 상한에서 멈춘 값입니다.</p>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>계약</th><th>계절</th><th>구간</th><th class="num">기본요금(원/호)</th><th class="num">전력량요금(원/kWh)</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="4"><b>주택용 저압</b></td><td>기타계절 (1~6, 9~12월)</td><td>200kWh 이하</td><td class="num">910</td><td class="num">120.0</td></tr>
+            <tr><td>기타계절</td><td>201~400kWh</td><td class="num">1,600</td><td class="num">214.6</td></tr>
+            <tr><td>기타계절</td><td>400kWh 초과</td><td class="num">7,300</td><td class="num">307.3</td></tr>
+            <tr><td>하계 (7~8월)</td><td>300 / 450kWh 경계</td><td class="num">910 / 1,600 / 7,300</td><td class="num">120.0 / 214.6 / 307.3</td></tr>
+            <tr><td rowspan="4"><b>주택용 고압</b></td><td>기타계절 (1~6, 9~12월)</td><td>200kWh 이하</td><td class="num">730</td><td class="num">105.0</td></tr>
+            <tr><td>기타계절</td><td>201~400kWh</td><td class="num">1,260</td><td class="num">174.0</td></tr>
+            <tr><td>기타계절</td><td>400kWh 초과</td><td class="num">6,060</td><td class="num">242.3</td></tr>
+            <tr><td>하계 (7~8월)</td><td>300 / 450kWh 경계</td><td class="num">730 / 1,260 / 6,060</td><td class="num">105.0 / 174.0 / 242.3</td></tr>
+            <tr><td>슈퍼유저</td><td>12~2월·7~8월</td><td>1,000kWh 초과분</td><td class="num">3단계와 동일</td><td class="num">저압 736.2 · 고압 593.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>공통으로 붙는 항목은 <strong>기후환경요금 9.0원/kWh</strong>(2023년 1월부터), <strong>연료비조정요금 +5.0원/kWh</strong>(2026년 10~12월분), <strong>부가가치세 10%</strong>, <strong>전력산업기반기금 2.7%</strong>(2025년 7월 1일 사용분부터 기존 3.2%에서 인하)입니다. 복지·대가족 할인을 신청하지 않았다면 이 계산 결과가 고지서의 전기요금과 거의 같아야 하고, 차이가 난다면 TV 수신료(월 2,500원, 2025년 11월부터 전기요금과 함께 청구)나 검침일 수를 확인해 보세요.</p>
+      <h3>대가족·복지할인은 어떻게 붙나요?</h3>
+      <p>5인 이상 대가족, 자녀 3명 이상, 3년 미만 영아가 있는 출산가구는 <strong>전기요금의 30%(월 16,000원 한도)</strong>를 할인받습니다. 심한 장애인·1~3급 상이유공자·독립유공자·생계·의료급여 수급자는 월 16,000원(여름철 6~8월 20,000원), 주거·교육급여 수급자는 월 10,000원(여름 12,000원), 차상위계층은 월 8,000원(여름 10,000원) 한도입니다. 원칙적으로 여러 할인 사유가 겹치면 가장 큰 하나만 적용되지만, <strong>수급자·차상위계층이 대가족·다자녀·출산 할인과 겹치면 둘 다 적용</strong>됩니다. 어느 쪽이든 한전ON이나 고객센터 123에 직접 신청해야 받을 수 있습니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>전기요금 아끼는 실전 팁</h2>
+      <div class="tip-grid">
+        <div class="tip"><span class="tip-n">1</span><h3>400kWh·200kWh 경계 노리기</h3><p>주택용 저압은 400kWh를 넘는 순간 기본요금이 5,700원 오릅니다. 이번 달 사용량이 395kWh처럼 경계에 가깝다면 며칠만 절약해도 수천 원이 절약됩니다.</p></div>
+        <div class="tip"><span class="tip-n">2</span><h3>겨울 1,000kWh는 절대 넘기지 않기</h3><p>12~2월 1,000kWh 초과분에는 kWh당 736.2원(저압)이 붙습니다. 전기요금이 3단계 307.3원의 2.4배가 넘으니, 전기난로를 여러 대 동시에 켜는 것은 피하세요.</p></div>
+        <div class="tip"><span class="tip-n">3</span><h3>고압 여부 확인하기</h3><p>같은 아파트라도 단지가 고압으로 계약했는지에 따라 300kWh 기준 8,340원가량 차이가 납니다. 고지서의 계약 종별을 확인해 보세요.</p></div>
+        <div class="tip"><span class="tip-n">4</span><h3>할인은 신청해야 받는다</h3><p>대가족·출산·다자녀·복지할인은 자동이 아닙니다. 해당된다면 한전ON, 123, 행정복지센터에서 신청하고 다음 고지서의 ‘복지할인’ 칸을 확인하세요.</p></div>
+        <div class="tip"><span class="tip-n">5</span><h3>대기전력·온풍기 시간 줄이기</h3><p>전기히터(2kW)를 하루 2시간만 덜 써도 한 달 120kWh가 줄어 누진 구간까지 낮출 수 있습니다. 멀티탭 끄기, 대기전력 차단도 소소하게 쌓입니다.</p></div>
+        <div class="tip"><span class="tip-n">6</span><h3>여름철에는 구간이 넓다</h3><p>7~8월에는 1·2단계 경계가 300kWh·450kWh로 넓어집니다. 에어컨을 아끼려고 쓴 전기요금이 400kWh를 조금 넘겼다면, 450kWh까지는 2단계 단가가 적용됩니다.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>400kWh에서 401kWh로 넘어가면 왜 요금이 확 뛰나요?</summary>
+          <div class="faq-a">기본요금이 그달 전체 사용량이 속한 구간의 금액으로 한 번에 정해지기 때문입니다. 주택용 저압은 400kWh를 넘으면 기본요금이 1,600원에서 7,300원으로 5,700원 오르고, 401번째 1kWh에는 3단계 단가 307.3원과 세금이 붙습니다. 그래서 400kWh에서 401kWh로 1kWh 늘 때 부가세·기금까지 포함해 약 6,780원이 늘어납니다.</div>
+        </details>
+        <details class="faq">
+          <summary>겨울에만 적용되는 슈퍼유저 요금이 있나요?</summary>
+          <div class="faq-a">네. 12월~2월과 7월~8월에 한 달 사용량이 1,000kWh를 넘으면 1,000kWh 초과분에 슈퍼유저 요금이 붙습니다. 주택용 저압은 kWh당 736.2원, 고압은 593.3원입니다. 봄·가을(1~6월, 9~11월)에는 슈퍼유저 요금이 없습니다.</div>
+        </details>
+        <details class="faq">
+          <summary>아파트는 저압인가요, 고압인가요?</summary>
+          <div class="faq-a">아파트 단지 전체가 한전과 고압으로 계약해 각 세대에 나눠 주는 경우가 많아 주택용 고압 요금이 적용됩니다. 다만 단지마다 다르므로 전기요금 고지서의 계약 종별이나 관리사무소에서 확인하는 것이 정확합니다. 고압은 저압보다 기본요금과 kWh당 단가가 낮습니다.</div>
+        </details>
+        <details class="faq">
+          <summary>대가족·복지할인은 자동으로 되나요?</summary>
+          <div class="faq-a">자동 적용되지 않습니다. 한전ON(online.kepco.co.kr), 고객센터 123, 행정복지센터, 한전 사업소 중 한 곳에 신청해야 다음 청구부터 적용됩니다. 5인 이상 대가족·자녀 3명 이상·출산가구는 전기요금의 30%(월 16,000원 한도)를 할인받습니다.</div>
+        </details>
+        <details class="faq">
+          <summary>TV 수신료도 전기요금에 함께 나오나요?</summary>
+          <div class="faq-a">2025년 11월 고지서부터 KBS TV 수신료(월 2,500원)가 전기요금과 함께 청구됩니다. 이 계산기의 전기요금에는 TV 수신료를 넣지 않았으므로, 실제 납부액은 계산 결과보다 2,500원가량 많을 수 있습니다.</div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>연관 계산기</h2>
+      <div class="related">
+        <a class="rel-card" href="heating-compare.html"><span class="rel-ico" aria-hidden="true">🌡️</span><span><b>난방 방식별 요금 비교기</b><span>전기히터·온수매트·에어컨 난방 비교</span></span></a>
+        <a class="rel-card" href="gas-bill.html"><span class="rel-ico" aria-hidden="true">🔥</span><span><b>도시가스 요금 계산기</b><span>㎥를 MJ로 환산해 가스비 계산</span></span></a>
+        <a class="rel-card" href="boiler-roi.html"><span class="rel-ico" aria-hidden="true">♨️</span><span><b>보일러 교체 손익 계산기</b><span>콘덴싱 교체 회수 기간 따져보기</span></span></a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="fbrand"><img src="favicon.svg" alt="">생활·돈 계산기</div>
+        <p>도시가스·전기요금부터 급여 실수령액·퇴직금·세금까지 — 한국 생활 제도를 기준으로 만든 무료 계산기 모음입니다.</p>
+        <p class="disclaimer">이 사이트의 계산 결과는 공개된 요금표·세법·보험료율을 바탕으로 한 참고용 추정치입니다. 실제 청구 금액과 급여·세금은 한전·도시가스사 고지서, 회사 급여명세서, 국세청·공단 고지가 기준이며, 요금·요율·세법은 변경될 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>난방비·공과금 1탄</h4>
+        <ul>
+          <li><a href="gas-bill.html">도시가스 요금 계산기</a></li>
+          <li><a href="boiler-roi.html">보일러 교체 손익 계산기</a></li>
+          <li><a href="electric-bill.html">전기요금 누진제 계산기</a></li>
+          <li><a href="heating-compare.html">난방 방식별 요금 비교기</a></li>
+          <li><a href="utility-split.html">자취 공과금 정산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>급여·세금 2탄</h4>
+        <ul>
+          <li><a href="salary-net.html">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="severance-pay.html">퇴직금 계산기</a></li>
+          <li><a href="weekly-allowance.html">주휴수당·알바 급여 계산기</a></li>
+          <li><a href="freelancer-tax.html">프리랜서 3.3% 세금 계산기</a></li>
+          <li><a href="vat-calc.html">부가가치세·공급가액 역산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="terms.html">이용약관·면책조항</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2026</span> 생활·돈 계산기 · 모든 계산은 이용자 브라우저에서만 실행되며 입력값을 서버로 전송하지 않습니다.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var DEFAULTS = {
+    low:  {r0:910, r1:120.0, r3:1600, r4:214.6, r6:7300, r7:307.3, r2:736.2},
+    high: {r0:730, r1:105.0, r3:1260, r4:174.0, r6:6060, r7:242.3, r2:593.3}
+  };
+  var usageEl = $('usage'), discSel = $('discount'), comboEl = $('combo');
+  var rateEls = ['r0','r1','r2','r3','r4','r5','r6','r7','r8','r9','r10'].map($);
+  var setting = false;
+
+  function ctype() { var r = document.querySelector('input[name="ctype"]:checked'); return r ? r.value : 'low'; }
+  function season() { var r = document.querySelector('input[name="season"]:checked'); return r ? r.value : 'winter'; }
+  function num(el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; }
+
+  function loadDefaults() {
+    setting = true;
+    var d = DEFAULTS[ctype()];
+    $('r0').value = d.r0; $('r1').value = d.r1; $('r2').value = d.r2;
+    $('r3').value = d.r3; $('r4').value = d.r4; $('r6').value = d.r6; $('r7').value = d.r7;
+    $('r5').value = 9.0; $('r8').value = 5.0; $('r9').value = 10; $('r10').value = 2.7;
+    setting = false;
+  }
+
+  function getRates() {
+    return {
+      t: [
+        {base:num($('r0')), rate:num($('r1'))},
+        {base:num($('r3')), rate:num($('r4'))},
+        {base:num($('r6')), rate:num($('r7'))}
+      ],
+      sup: num($('r2')),
+      climate: num($('r5')),
+      fuel: num($('r8')),
+      vatRate: num($('r9')) / 100,
+      fundRate: num($('r10')) / 100
+    };
+  }
+
+  function compute(usage, seasonKey, rates) {
+    var isSummer = seasonKey === 'summer';
+    var b1 = isSummer ? 300 : 200;
+    var b2 = isSummer ? 450 : 400;
+    var hasSuper = seasonKey === 'summer' || seasonKey === 'winter';
+    var k1 = Math.min(usage, b1);
+    var k2 = Math.max(0, Math.min(usage, b2) - b1);
+    var k3, ksup = 0;
+    if (hasSuper && usage > 1000) {
+      k3 = Math.max(0, 1000 - b2);
+      ksup = usage - 1000;
+    } else {
+      k3 = Math.max(0, usage - b2);
+    }
+    var tierIdx = usage <= b1 ? 0 : (usage <= b2 ? 1 : 2);
+    var base = rates.t[tierIdx].base;
+    var a1 = k1 * rates.t[0].rate;
+    var a2 = k2 * rates.t[1].rate;
+    var a3 = k3 * rates.t[2].rate;
+    var asup = ksup * rates.sup;
+    var power = Math.floor(a1 + a2 + a3 + asup);
+    var climate = Math.round(usage * rates.climate);
+    var fuel = Math.round(usage * rates.fuel);
+    var energy = Math.round(base + power + climate + fuel);
+    var vat = Math.round(energy * rates.vatRate);
+    var fund = Math.floor((energy * rates.fundRate) / 10) * 10;
+    var bill = floor10(energy + vat + fund);
+    return {usage:usage, b1:b1, b2:b2, k1:k1, k2:k2, k3:k3, ksup:ksup, tierIdx:tierIdx, base:base,
+      a1:a1, a2:a2, a3:a3, asup:asup, power:power, climate:climate, fuel:fuel, energy:energy,
+      vat:vat, fund:fund, bill:bill, hasSuper:hasSuper};
+  }
+
+  function discountFor(bill, type, seasonKey, combo) {
+    var isSummerDisc = seasonKey === 'summer';
+    var rate30 = 0.30, cap30 = 16000;
+    var fixed = 0, percent = 0, cap = Infinity, desc = '';
+    if (type === 'none') return {amount:0, desc:''};
+    if (type === 'family') { percent = 0.30; cap = 16000; desc = '대가족·다자녀·출산 30% (한도 16,000원)'; }
+    else if (type === 'basic_med') { fixed = isSummerDisc ? 20000 : 16000; desc = '기초생활수급(생계·의료) 정액'; }
+    else if (type === 'basic_hous') { fixed = isSummerDisc ? 12000 : 10000; desc = '기초생활수급(주거·교육) 정액'; }
+    else if (type === 'near_poor') { fixed = isSummerDisc ? 10000 : 8000; desc = '차상위계층 정액'; }
+    else if (type === 'disabled') { fixed = isSummerDisc ? 20000 : 16000; desc = '장애인·유공자 정액'; }
+    else if (type === 'lifesupport') { percent = 0.30; cap = Infinity; desc = '생명유지장치 30%'; }
+    else if (type === 'welfare') { percent = 0.30; cap = Infinity; desc = '사회복지시설 30%'; }
+    if (fixed > 0) {
+      var first = Math.min(bill, fixed);
+      if (combo) {
+        var extra = Math.min(Math.floor((bill - first) * 0.30), 16000);
+        return {amount: Math.min(bill, first + extra), desc: desc + ' + 대가족·다자녀·출산 30% (' + fmtInt(extra) + '원)'};
+      }
+      return {amount: first, desc: desc};
+    }
+    var amt = Math.min(Math.floor(bill * percent), cap);
+    return {amount: Math.min(bill, amt), desc: desc};
+  }
+
+  function render() {
+    var usage = Math.max(0, num(usageEl));
+    var rates = getRates();
+    var sk = season(), ct = ctype();
+    var r = compute(usage, sk, rates);
+    var dType = discSel.value;
+    var combo = comboEl.checked;
+    var disc = discountFor(r.bill, dType, sk, combo);
+    var finalAmt = Math.max(0, r.bill - disc.amount);
+
+    var ctLabel = ct === 'low' ? '주택용 저압' : '주택용 고압';
+    var sLabel = sk === 'summer' ? '여름(7~8월)' : sk === 'winter' ? '겨울(12~2월)' : '봄·가을';
+    $('resTotal').innerHTML = fmtInt(finalAmt) + '<small>원</small>';
+    $('resLabel').textContent = disc.amount > 0 ? '예상 전기요금 (할인 반영)' : '예상 전기요금 (부가세·기금 포함)';
+    $('resSub').textContent = ctLabel + ' · ' + sLabel + ' · ' + usage.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh · ' + (r.tierIdx + 1) + '단계 구간';
+    $('resBase').textContent = fmtWon(r.base);
+    $('resPower').textContent = fmtWon(r.power);
+    $('resEtc').textContent = fmtWon(r.climate + r.fuel);
+    $('resTax').textContent = fmtWon(r.vat + r.fund);
+    if (disc.amount > 0) {
+      $('resLabel').textContent = '예상 전기요금 (할인 반영)';
+      var subRow = $('resSub');
+      subRow.textContent = ctLabel + ' · ' + sLabel + ' · ' + usage.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh · 청구 ' + fmtWon(r.bill) + ' → 할인 −' + fmtWon(disc.amount);
+    }
+
+    // 1kWh 추가 시 체감 단가
+    var rNext = compute(usage + 1, sk, rates);
+    var discNext = discountFor(rNext.bill, dType, sk, combo);
+    var finalNext = Math.max(0, rNext.bill - discNext.amount);
+    $('resMarginal').textContent = '+' + fmtInt(finalNext - finalAmt) + '원';
+
+    $('bdBaseSub').textContent = (r.tierIdx + 1) + '단계 기본요금 · ' + usage.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh 사용';
+    $('bdBase').textContent = fmtWon(r.base);
+    var parts = [];
+    if (r.k1 > 0) parts.push('1단계 ' + r.k1.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh × ' + rates.t[0].rate + '원 = ' + fmtInt(r.a1) + '원');
+    if (r.k2 > 0) parts.push('2단계 ' + r.k2.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh × ' + rates.t[1].rate + '원 = ' + fmtInt(r.a2) + '원');
+    if (r.k3 > 0) parts.push('3단계 ' + r.k3.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh × ' + rates.t[2].rate + '원 = ' + fmtInt(r.a3) + '원');
+    if (r.ksup > 0) parts.push('슈퍼유저 ' + r.ksup.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh × ' + rates.sup + '원 = ' + fmtInt(r.asup) + '원');
+    $('bdPowerSub').textContent = parts.join(' / ') || '사용량 없음';
+    $('bdPower').textContent = fmtWon(r.power);
+    $('bdClimateSub').textContent = usage.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh × ' + rates.climate + '원';
+    $('bdClimate').textContent = fmtWon(r.climate);
+    $('bdFuelSub').textContent = usage.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh × ' + (rates.fuel >= 0 ? '+' : '') + rates.fuel + '원';
+    $('bdFuel').textContent = fmtWon(r.fuel);
+    $('bdEnergy').textContent = fmtWon(r.energy);
+    $('bdVatSub').textContent = '전기요금계 × ' + (rates.vatRate * 100) + '% (원 미만 반올림)';
+    $('bdVat').textContent = fmtWon(r.vat);
+    $('bdFundSub').textContent = '전기요금계 × ' + (rates.fundRate * 100).toFixed(1) + '% (10원 미만 버림)';
+    $('bdFund').textContent = fmtWon(r.fund);
+    $('bdBill').textContent = fmtWon(r.bill);
+    $('bdDiscRow').hidden = !(disc.amount > 0);
+    $('bdDiscSub').textContent = disc.desc;
+    $('bdDisc').textContent = '−' + fmtWon(disc.amount);
+    $('bdFinal').textContent = fmtWon(finalAmt);
+
+    // 할인 조합 체크박스 표시
+    var comboable = dType === 'basic_med' || dType === 'basic_hous' || dType === 'near_poor';
+    $('comboWrap').hidden = !comboable;
+    if (!comboable) comboEl.checked = false;
+
+    // 구간 미터
+    var widths = [r.b1, r.b2 - r.b1, Infinity];
+    var used = [r.k1, r.k2, r.k3 + (r.ksup > 0 ? r.ksup : 0)];
+    var labels = ['1단계 (0~' + r.b1 + 'kWh) · ' + rates.t[0].rate + '원', '2단계 (' + (r.b1 + 1) + '~' + r.b2 + 'kWh) · ' + rates.t[1].rate + '원', '3단계 (' + r.b2 + 'kWh 초과) · ' + rates.t[2].rate + '원'];
+    var html = '';
+    for (var i = 0; i < 3; i++) {
+      var pct;
+      if (i < 2) pct = Math.min(100, (used[i] / widths[i]) * 100);
+      else pct = used[i] > 0 ? Math.min(100, Math.max(8, (used[i] / 200) * 100)) : 0;
+      var cls = i === 0 ? 'green' : (i === 1 ? '' : 'blue');
+      html += '<div style="margin-bottom:12px;">' +
+        '<div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:var(--body);"><span>' + labels[i] + '</span><span>' + used[i].toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh</span></div>' +
+        '<div class="meter ' + cls + '"><i style="width:' + pct.toFixed(1) + '%"></i></div></div>';
+    }
+    if (r.ksup > 0) {
+      html += '<div class="note warn" style="margin-top:4px;"><span aria-hidden="true">⚠️</span><span>1,000kWh 초과분 ' + r.ksup.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh에 슈퍼유저 단가 ' + rates.sup + '원/kWh가 적용됐어요.</span></div>';
+    }
+    $('tierMeters').innerHTML = html;
+  }
+
+  document.querySelectorAll('input[name="ctype"]').forEach(function (r) {
+    r.addEventListener('change', function () { loadDefaults(); render(); });
+  });
+  document.querySelectorAll('input[name="season"]').forEach(function (r) {
+    r.addEventListener('change', render);
+  });
+  document.querySelectorAll('button[data-kwh]').forEach(function (b) {
+    b.addEventListener('click', function () { usageEl.value = b.getAttribute('data-kwh'); render(); });
+  });
+  usageEl.addEventListener('input', render);
+  discSel.addEventListener('change', render);
+  comboEl.addEventListener('change', render);
+  rateEls.forEach(function (el) { el.addEventListener('input', function () { if (!setting) render(); }); });
+
+  loadDefaults();
+  render();
+})();
+</script>
+</body>
+</html>

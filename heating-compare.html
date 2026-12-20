@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>난방 방식별 월 요금 비교기 — 가스보일러·온수매트·전기히터·에어컨 난방 | 생활·돈 계산기</title>
+<meta name="description" content="가스보일러, 온수매트, 전기히터, 에어컨 난방을 하루 사용 시간과 월 사용 일수로 비교해 한 달 난방비를 계산합니다. 도시가스 단가와 전기 누진 체감 단가(151·258·362원)를 반영하고 직접 수정할 수 있습니다.">
+<meta name="keywords" content="난방비 비교, 가스보일러 전기히터 비교, 온수매트 전기요금, 에어컨 난방 전기요금, 전기히터 한달 요금, 겨울 난방비 계산">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arc-kang.github.io/calc-hub/heating-compare.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·돈 계산기">
+<meta property="og:title" content="난방 방식별 월 요금 비교기 — 가스보일러 vs 온수매트 vs 전기히터 vs 에어컨">
+<meta property="og:description" content="같은 사용 시간 기준으로 난방 방식별 한 달 요금을 나란히 비교합니다.">
+<meta property="og:url" content="https://arc-kang.github.io/calc-hub/heating-compare.html">
+<meta property="og:image" content="https://arc-kang.github.io/calc-hub/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1c36">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE_HEAD -->
+<!-- Google AdSense: 사이트 승인 후 위 ADSENSE_HEAD 자리에 애드센스 스크립트를 넣고, 각 ADSENSE_SLOT_RESULT 위치에 광고 단위를 배치하세요. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "난방 방식별 월 요금 비교기",
+      "url": "https://arc-kang.github.io/calc-hub/heating-compare.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "가스보일러·온수매트·전기히터·에어컨 난방을 사용 시간과 일수 기준으로 비교해 월 요금을 계산하는 무료 도구"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://arc-kang.github.io/calc-hub/"},
+        {"@type": "ListItem", "position": 2, "name": "난방비·공과금", "item": "https://arc-kang.github.io/calc-hub/#calculators"},
+        {"@type": "ListItem", "position": 3, "name": "난방 방식별 요금 비교기", "item": "https://arc-kang.github.io/calc-hub/heating-compare.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "전기히터와 가스보일러 중 어느 쪽이 더 저렴한가요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 열량을 낼 때는 도시가스가 더 저렴합니다. 서울 주택용 도시가스는 1㎥(약 11.9kWh의 열)에 약 1,058원이라 열량당 약 89원/kWh이고, 보일러 효율 85%를 넣어도 약 105원/kWh입니다. 반면 전기히터는 전기에너지를 열로 바꾸는 효율이 100%라 누진 2단계 체감 단가 258원/kWh가 그대로 들고, 3단계에서는 362원/kWh까지 오릅니다. 다만 가스보일러는 집 전체를 데우고 전기히터는 한 방·한 사람 주변만 데우므로 실제로 비교할 때는 데우는 범위를 맞춰야 합니다."}},
+        {"@type": "Question", "name": "에어컨 난방이 전기히터보다 싸다고 하던데 정말인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 원리상 그렇습니다. 전기히터는 전기 1kWh로 열 1kWh를 얻지만, 에어컨 난방(히트펌프)은 실외기에서 열을 옮겨 와 1kWh로 3~4kWh의 열을 낼 수 있습니다(COP 3~4). 누진 2단계 258원/kWh을 COP 3.5로 나누면 열량당 약 74원으로 도시가스보다도 저렴할 수 있습니다. 다만 바깥이 영하로 떨어지면 효율이 낮아지고, 실외기 결빙으로 제상운전을 하면 소비전력이 늘어납니다."}},
+        {"@type": "Question", "name": "온수매트는 한 달에 전기요금이 얼마나 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "대형 온수매트 기준 평균 소비전력 300W로 하루 8시간, 한 달 30일 쓰면 72kWh이고, 누진 2단계 체감 단가 258원/kWh로 약 18,600원, 3단계 362원/kWh로는 약 26,100원입니다. 온도 설정과 보온 상태에 따라 실제 소비는 더 적을 수 있습니다. 크기별로 100~200W(1인용)에서 200~400W(2인용) 정도입니다."}},
+        {"@type": "Question", "name": "전기 난방기기를 여러 개 동시에 켜면 왜 요금이 더 많이 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "전기요금은 한 달 사용량 전체가 누진 구간에 들어가기 때문입니다. 전기히터 하나가 쌓아 둔 사용량 위에 또 다른 난방기기를 켜면, 이미 올라간 다음 구간의 단가(3단계 307.3원/kWh 등)로 계산됩니다. 이 계산기에서 전기 요금 단가를 지금 누진 단계에 맞게 고르고, 전기 난방기기들의 월 사용량 합계가 몇 kWh인지 함께 확인해 보세요."}},
+        {"@type": "Question", "name": "난방을 아낄 때 가장 효과가 큰 방법은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "공간 전체를 데우는 가스보일러의 실내온도를 1℃ 낮추고(에너지 약 7% 절감), 외출 모드를 활용하는 것이 기본입니다. 잠잘 때나 혼자 있을 때는 온수매트·에어컨 난방 같은 국소 난방으로 옮기고, 안 쓰는 방은 보일러 밸브를 잠그는 것이 효과적입니다. 문풍지·커튼 같은 단열 보강도 비용 대비 효과가 큽니다."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  .device{background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:13px 14px; margin-bottom:10px}
+  .device-head{display:flex; align-items:center; gap:9px; margin-bottom:10px}
+  .device-ico{width:34px; height:34px; border-radius:10px; background:var(--accent-soft); display:grid; place-items:center; font-size:17px; flex:0 0 auto}
+  .device-name{font-size:14.5px; font-weight:800; color:var(--ink)}
+  .device-unit{font-size:12px; color:var(--muted); font-weight:600}
+  .device .field-row{gap:10px}
+  .device .input-wrap input{height:42px}
+  .quick-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .rank-badge{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:6px; font-size:11px; font-weight:800; background:var(--line); color:var(--body); margin-right:6px}
+  .bar-item.rank1 .rank-badge{background:var(--green); color:#fff}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="생활·돈 계산기 홈">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>생활·돈 계산기<small>2026년 12월 요금 기준</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="index.html#pay">급여·세금</a>
+      <a href="gas-bill.html">가스비</a>
+      <a href="electric-bill.html">전기요금</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container page-head">
+    <nav class="crumbs" aria-label="경로">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span>
+      <span>난방비·공과금</span><span aria-hidden="true">›</span>
+      <span aria-current="page">난방 방식별 요금 비교기</span>
+    </nav>
+    <h1>난방 방식별 월 요금 비교기</h1>
+    <p class="lead">가스보일러, 온수매트, 전기히터, 에어컨 난방을 같은 하루 사용 시간·월 사용 일수 기준으로 나란히 비교합니다. 도시가스 단가와 전기요금 누진 구간별 체감 단가를 바탕으로 한 달 예상 요금을 보여드립니다.</p>
+    <div class="badges">
+      <span class="badge orange">🌡️ 난방 방식 4종 비교</span>
+      <span class="badge">도시가스 1,058원/㎥ · 전기 2단계 258원/kWh 기본</span>
+      <span class="badge">시간·일수·소비량 직접 수정</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <section class="panel" aria-labelledby="p1-title">
+          <h2 class="panel-title" id="p1-title"><span class="num">1</span> 공통 조건</h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="days">한 달 사용 일수</label>
+              <div class="input-wrap has-suffix"><input id="days" type="number" inputmode="numeric" min="1" max="31" step="1" value="30"><span class="suffix">일</span></div>
+            </div>
+            <div class="field">
+              <label for="elecRate">전기 체감 단가 (부가세·기금 포함)</label>
+              <div class="input-wrap"><input id="elecRate" type="number" inputmode="numeric" min="0" step="1" value="258"></div>
+            </div>
+          </div>
+          <div class="quick-row" role="group" aria-label="전기 누진 단계 선택">
+            <button type="button" class="btn sm" data-elec="151">1단계 151원</button>
+            <button type="button" class="btn sm" data-elec="258">2단계 258원</button>
+            <button type="button" class="btn sm" data-elec="362">3단계 362원</button>
+            <button type="button" class="btn sm" data-elec="846">슈퍼유저 846원</button>
+          </div>
+          <span class="hint" style="display:block;margin-top:6px;">주택용 저압 기준 1kWh를 더 쓸 때 늘어나는 금액(전력량요금 + 기후환경 9원 + 연료비조정 5원 + 부가세 10% + 기반기금 2.7%)입니다. 지금 내 전기요금이 몇 단계인지 모르면 2단계 258원으로 두면 무난합니다.</span>
+
+          <div class="field" style="margin-top:14px;">
+            <label for="gasRate">도시가스 단가 (원/㎥, 부가세 포함)</label>
+            <div class="input-wrap has-suffix"><input id="gasRate" type="number" inputmode="numeric" min="0" step="1" value="1058"><span class="suffix">원/㎥</span></div>
+            <span class="hint">서울 주택용(22.5268원/MJ × 평균열량 42.681MJ/㎥ × 1.1) ≈ 1,058원/㎥. 경기 1,062원/㎥, 인천 1,057원/㎥ 정도입니다.</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="p2-title">
+          <h2 class="panel-title" id="p2-title"><span class="num">2</span> 기기별 소비량과 하루 사용 시간</h2>
+
+          <div class="device" data-key="gas">
+            <div class="device-head"><span class="device-ico" aria-hidden="true">♨️</span><div><div class="device-name">가스보일러</div><div class="device-unit">시간당 가스 사용량 · ㎥/h</div></div></div>
+            <div class="field-row">
+              <div class="field"><label for="gasUse">시간당 사용량 (㎥/h)</label><div class="input-wrap has-suffix"><input id="gasUse" type="number" inputmode="decimal" min="0" step="0.05" value="0.65"><span class="suffix">㎥</span></div></div>
+              <div class="field"><label for="gasHrs">하루 사용 시간</label><div class="input-wrap has-suffix"><input id="gasHrs" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8"><span class="suffix">시간</span></div></div>
+            </div>
+            <span class="hint">20~30평 아파트 기준 0.5~0.9㎥/h 정도. 실제 사용량은 단열·외기온도·설정온도에 따라 달라집니다.</span>
+          </div>
+
+          <div class="device" data-key="mat">
+            <div class="device-head"><span class="device-ico" aria-hidden="true">🛌</span><div><div class="device-name">온수매트</div><div class="device-unit">평균 소비전력 · W</div></div></div>
+            <div class="field-row">
+              <div class="field"><label for="matW">소비전력 (W)</label><div class="input-wrap has-suffix"><input id="matW" type="number" inputmode="numeric" min="0" step="10" value="300"><span class="suffix">W</span></div></div>
+              <div class="field"><label for="matHrs">하루 사용 시간</label><div class="input-wrap has-suffix"><input id="matHrs" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8"><span class="suffix">시간</span></div></div>
+            </div>
+            <span class="hint">1인용 100~200W, 2인용 200~400W. 온도 조절에 따라 평균 소비전력이 달라집니다.</span>
+          </div>
+
+          <div class="device" data-key="heater">
+            <div class="device-head"><span class="device-ico" aria-hidden="true">🔥</span><div><div class="device-name">전기히터 (열풍기·라디에이터)</div><div class="device-unit">소비전력 · W</div></div></div>
+            <div class="field-row">
+              <div class="field"><label for="heaterW">소비전력 (W)</label><div class="input-wrap has-suffix"><input id="heaterW" type="number" inputmode="numeric" min="0" step="100" value="2000"><span class="suffix">W</span></div></div>
+              <div class="field"><label for="heaterHrs">하루 사용 시간</label><div class="input-wrap has-suffix"><input id="heaterHrs" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="6"><span class="suffix">시간</span></div></div>
+            </div>
+            <span class="hint">가정용 열풍기·라디에이터는 1,000~2,000W가 일반적입니다. 전기를 열로 바꾸는 효율은 100%입니다.</span>
+          </div>
+
+          <div class="device" data-key="aircon">
+            <div class="device-head"><span class="device-ico" aria-hidden="true">❄️</span><div><div class="device-name">에어컨 난방 (히트펌프)</div><div class="device-unit">평균 소비전력 · W</div></div></div>
+            <div class="field-row">
+              <div class="field"><label for="airW">평균 소비전력 (W)</label><div class="input-wrap has-suffix"><input id="airW" type="number" inputmode="numeric" min="0" step="50" value="800"><span class="suffix">W</span></div></div>
+              <div class="field"><label for="airHrs">하루 사용 시간</label><div class="input-wrap has-suffix"><input id="airHrs" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8"><span class="suffix">시간</span></div></div>
+            </div>
+            <span class="hint">난방능력 2.8kW급 인버터 에어컨기준 평균 소비전력 600~1,000W 수준. 실외기 온도가 낮으면 소비전력이 늘어납니다.</span>
+          </div>
+
+          <div class="note">
+            <span aria-hidden="true">🔒</span>
+            <span>입력한 값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-col" aria-live="polite">
+        <div class="result-card">
+          <div class="result-label">이 조건에서 가장 저렴한 난방</div>
+          <div class="result-value" id="resCheapest" style="font-size:30px;">–</div>
+          <div class="result-sub" id="resSub">조건을 입력하세요.</div>
+          <div class="result-rows">
+            <div class="result-row"><span>월 예상 요금</span><b id="resMonth">–</b></div>
+            <div class="result-row"><span>하루 예상 요금</span><b id="resDay">–</b></div>
+            <div class="result-row"><span>가장 비싼 방법</span><b id="resMax">–</b></div>
+            <div class="result-row hl"><span>최고 vs 최저 차이</span><b id="resDiff">–</b></div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <h3>기기별 한 달 예상 요금</h3>
+          <div id="bars" class="bars"></div>
+        </div>
+
+        <div class="breakdown">
+          <h3>전기 난방기기 누진 영향</h3>
+          <p style="font-size:13.5px;color:var(--body);" id="elecSumText">–</p>
+          <div class="meter blue" aria-hidden="true"><i id="elecMeter" style="width:0%"></i></div>
+          <div class="note warn" style="margin-top:12px;"><span aria-hidden="true">⚠️</span><span>전기 난방기기는 모두 같은 전기요금표에 합산됩니다. 아래 합계가 400kWh(겨울 저압 3단계 경계)를 넘으면 실제 부담은 위 금액보다 커질 수 있어요.</span></div>
+        </div>
+
+        <div class="note" style="margin-top:12px;"><span aria-hidden="true">ℹ️</span><span>가스보일러는 집 전체를, 온수매트·전기히터·에어컨은 일부 공간을 데우는 방식이라 데우는 범위가 다릅니다. 같은 시간 켰을 때 드는 에너지 비용을 비교하는 용도로 봐 주세요.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADSENSE_SLOT_RESULT -->
+  <div class="ad-slot" data-ad-slot="result"></div>
+
+  <article class="container prose">
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>난방 방식별 요금 계산 공식</h2>
+      <p>난방 요금은 결국 <strong>‘얼마나 많은 에너지를 쓰는가 × 에너지 단가’</strong>로 정해집니다. 가스보일러는 사용량을 부피(㎥)로 재고, 전기 난방기기는 소비전력(W)×시간으로 사용량(kWh)을 구합니다. 단위만 바꾸면 네 가지 기기를 같은 잣대로 비교할 수 있습니다.</p>
+      <pre class="formula">가스보일러 월 요금 = 시간당 가스(㎥/h) × 하루 시간 × 월 일수 × 도시가스 단가(원/㎥)
+전기기기 월 요금  = (소비전력 W ÷ 1000) × 하루 시간 × 월 일수 × 전기 체감 단가(원/kWh)
+시간당 요금       = 월 요금 ÷ (하루 시간 × 월 일수)</pre>
+      <h3>단가를 이렇게 잡은 이유</h3>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>에너지</th><th class="num">적용 단가</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>도시가스 (서울)</td><td class="num">약 1,058원/㎥</td><td>2026년 12월 주택용 22.5268원/MJ × 평균열량 42.681MJ/㎥ × 부가세 1.1</td></tr>
+            <tr><td>전기 — 누진 1단계</td><td class="num">약 151원/kWh</td><td>전력량요금 120.0 + 기후환경 9 + 연료비조정 5 → 부가세·기금 포함 1kWh 추가 부담</td></tr>
+            <tr><td>전기 — 누진 2단계</td><td class="num">약 258원/kWh</td><td>전력량요금 214.6 기준(201~400kWh 구간)</td></tr>
+            <tr><td>전기 — 누진 3단계</td><td class="num">약 362원/kWh</td><td>전력량요금 307.3 기준(400kWh 초과 구간)</td></tr>
+            <tr><td>전기 — 슈퍼유저</td><td class="num">약 846원/kWh</td><td>12~2월·7~8월 1,000kWh 초과분, 전력량요금 736.2 기준</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>여기서 눈여겨볼 것은 <strong>도시가스의 열량당 단가</strong>입니다. 도시가스 1㎥(약 42.681MJ)는 11.86kWh에 해당하므로, 1,058원 ÷ 11.86 ≈ <strong>89원/kWh(열량 기준)</strong>입니다. 보일러 효율 85%를 반영해도 약 105원/kWh로, 누진 2단계 전기(258원/kWh)의 절반이 안 됩니다. <strong>전기히터</strong>는 전기 1kWh를 열 1kWh로 바꾸는 장치라 같은 조건에서 가스보일러보다 훨씬 비쌉니다. 반면 <strong>에어컨 난방</strong>은 전기로 실외기의 열을 실내로 옮기는 히트펌프라서 1kWh로 3~4kWh의 열을 얻습니다(COP 3~4). 258원 ÷ 3.5 ≈ 74원/kWh로, 이론적으로는 도시가스보다도 저렴할 수 있습니다.</p>
+      <h3>예시 — 하루 8시간, 30일 기준 (전기 2단계 258원/kWh)</h3>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>방식</th><th>가정한 소비</th><th class="num">월 사용량</th><th class="num">월 예상 요금</th></tr></thead>
+          <tbody>
+            <tr><td>온수매트</td><td>300W × 8시간 × 30일</td><td class="num">72 kWh</td><td class="num"><b>약 18,580원</b></td></tr>
+            <tr><td>에어컨 난방</td><td>800W × 8시간 × 30일</td><td class="num">192 kWh</td><td class="num"><b>약 49,540원</b></td></tr>
+            <tr><td>전기히터</td><td>2,000W × 6시간 × 30일</td><td class="num">360 kWh</td><td class="num"><b>약 92,880원</b></td></tr>
+            <tr><td>가스보일러</td><td>0.65㎥/h × 8시간 × 30일</td><td class="num">156 ㎥</td><td class="num"><b>약 165,050원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>표만 보면 온수매트가 압도적으로 저렴하지만, 온수매트는 침대 주변만 데웁니다. 거실 전체를 따뜻하게 하려면 전기히터나 에어컨을 써야 하고, 그중 <strong>에어컨 난방이 전기히터보다 훨씬 저렴</strong>하면서도 가스보일러와 비교해 경쟁력이 있습니다. 일반적인 겨울철 활용법은 <strong>낮에는 가스보일러로 집 전체를 적정 온도(20℃ 전후)로 유지하고, 잠잘 때는 온수매트로 옮기거나, 외출 후 일부 방만 빠르게 데울 때는 에어컨 난방을 쓰는 것</strong>입니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>기기별 특징과 유리한 상황</h2>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>기기</th><th>에너지 효율</th><th>데우는 범위</th><th>유리한 상황</th><th>주의할 점</th></tr></thead>
+          <tbody>
+            <tr><td><b>가스보일러</b></td><td>열량당 저렴(약 105원/kWh)</td><td>집 전체</td><td>집에 사람이 여러 명, 평일 저녁·주말</td><td>틀지 않을 땐 외출 모드, 방 밸브 잠그기</td></tr>
+            <tr><td><b>온수매트</b></td><td>소비전력 적음(100~400W)</td><td>침대 주변</td><td>수면, 재택근무 중 한 자리</td><td>전기요금 합산, 전자파·화재 안전 확인</td></tr>
+            <tr><td><b>전기히터</b></td><td>열효율 100%(단가 비쌈)</td><td>한 방·주변</td><td>짧은 시간만 방을 데울 때, 보일러 고장 시</td><td>누진 3단계·슈퍼유저 주의, 화재·건조</td></tr>
+            <tr><td><b>에어컨 난방</b></td><td>히트펌프 COP 3~4</td><td>한 방(또는 거실)</td><td>일부 방만 데울 때, 이른 가을·늦은 봄</td><td>영하권에서 효율 저하, 실외기 결빙·제상</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>전기히터는 <strong>‘효율 100%’라는 말에 속지 말아야 합니다.</strong> 전기를 열로 바꾸는 데는 손실이 없지만, 전기 1kWh를 만드는 것 자체가 이미 가스보다 비싼 에너지원입니다. 그래서 같은 열을 내는 데 드는 돈은 가스보일러나 에어컨 난방보다 훨씬 듭니다. 전기히터는 ‘집 전체를 데우는 기구’가 아니라 ‘짧게 한 곳만 데우는 보조 기구’로 쓰면 만족스럽습니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>난방비 아끼는 실전 팁</h2>
+      <div class="tip-grid">
+        <div class="tip"><span class="tip-n">1</span><h3>누진 단계 먼저 확인</h3><p>전기요금이 3단계 구간에 들어갔다면 전기 난방기기는 시간당 요금이 1.4배가 됩니다. 한전ON이나 고지서에서 지금 내 누진 구간을 확인하고 계산기의 단가를 바꿔 보세요.</p></div>
+        <div class="tip"><span class="tip-n">2</span><h3>잠잘 때는 국소 난방으로</h3><p>밤새 집 전체를 데우는 대신 보일러를 잠시 끄고 온수매트를 쓰면, 침대 주변만 데워도 충분하면서 요금 부담이 크게 줄어듭니다.</p></div>
+        <div class="tip"><span class="tip-n">3</span><h3>외출 후에는 에어컨 난방</h3><p>차가워진 방 하나를 빠르게 데울 때는 전기히터보다 에어컨 난방이 저렴합니다. 설정 온도는 20~22℃로 두고 바람을 아래로 향하게 하세요.</p></div>
+        <div class="tip"><span class="tip-n">4</span><h3>보일러는 20℃·외출 모드</h3><p>실내 온도를 1℃ 낮추면 에너지가 약 7% 줄어듭니다. 몇 시간짜리 외출은 끄지 말고 외출 모드로, 장시간 비울 때만 전원을 끄세요.</p></div>
+        <div class="tip"><span class="tip-n">5</span><h3>안 쓰는 방은 밸브를 잠그기</h3><p>방별 온도조절 밸브가 있다면 방문을 닫고 밸브를 잠가 난방수를 덜 돌리게 하세요. 집 전체 난방비가 바로 줄어듭니다.</p></div>
+        <div class="tip"><span class="tip-n">6</span><h3>문풍지·커튼·단열 시트</h3><p>창문 틈새 바람막이와 커튼은 가장 저렴한 단열 투자입니다. 해가 진 뒤에는 커튼을 닫고, 전기히터 주변에는 불연 물질을 두지 마세요.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>전기히터와 가스보일러 중 어느 쪽이 더 저렴한가요?</summary>
+          <div class="faq-a">같은 열량을 낼 때는 도시가스가 더 저렴합니다. 서울 주택용 도시가스는 1㎥(약 11.9kWh의 열)에 약 1,058원이라 열량당 약 89원/kWh이고, 보일러 효율 85%를 넣어도 약 105원/kWh입니다. 반면 전기히터는 전기에너지를 열로 바꾸는 효율이 100%라 누진 2단계 체감 단가 258원/kWh가 그대로 들고, 3단계에서는 362원/kWh까지 오릅니다. 다만 가스보일러는 집 전체를 데우고 전기히터는 한 방·한 사람 주변만 데우므로 실제로 비교할 때는 데우는 범위를 맞춰야 합니다.</div>
+        </details>
+        <details class="faq">
+          <summary>에어컨 난방이 전기히터보다 싸다고 하던데 정말인가요?</summary>
+          <div class="faq-a">네, 원리상 그렇습니다. 전기히터는 전기 1kWh로 열 1kWh를 얻지만, 에어컨 난방(히트펌프)은 실외기에서 열을 옮겨 와 1kWh로 3~4kWh의 열을 낼 수 있습니다(COP 3~4). 누진 2단계 258원/kWh을 COP 3.5로 나누면 열량당 약 74원으로 도시가스보다도 저렴할 수 있습니다. 다만 바깥이 영하로 떨어지면 효율이 낮아지고, 실외기 결빙으로 제상운전을 하면 소비전력이 늘어납니다.</div>
+        </details>
+        <details class="faq">
+          <summary>온수매트는 한 달에 전기요금이 얼마나 나오나요?</summary>
+          <div class="faq-a">대형 온수매트 기준 평균 소비전력 300W로 하루 8시간, 한 달 30일 쓰면 72kWh이고, 누진 2단계 체감 단가 258원/kWh로 약 18,600원, 3단계 362원/kWh로는 약 26,100원입니다. 온도 설정과 보온 상태에 따라 실제 소비는 더 적을 수 있습니다. 크기별로 100~200W(1인용)에서 200~400W(2인용) 정도입니다.</div>
+        </details>
+        <details class="faq">
+          <summary>전기 난방기기를 여러 개 동시에 켜면 왜 요금이 더 많이 오르나요?</summary>
+          <div class="faq-a">전기요금은 한 달 사용량 전체가 누진 구간에 들어가기 때문입니다. 전기히터 하나가 쌓아 둔 사용량 위에 또 다른 난방기기를 켜면, 이미 올라간 다음 구간의 단가(3단계 307.3원/kWh 등)로 계산됩니다. 이 계산기에서 전기 요금 단가를 지금 누진 단계에 맞게 고르고, 전기 난방기기들의 월 사용량 합계가 몇 kWh인지 함께 확인해 보세요.</div>
+        </details>
+        <details class="faq">
+          <summary>난방을 아낄 때 가장 효과가 큰 방법은 무엇인가요?</summary>
+          <div class="faq-a">공간 전체를 데우는 가스보일러의 실내온도를 1℃ 낮추고(에너지 약 7% 절감), 외출 모드를 활용하는 것이 기본입니다. 잠잘 때나 혼자 있을 때는 온수매트·에어컨 난방 같은 국소 난방으로 옮기고, 안 쓰는 방은 보일러 밸브를 잠그는 것이 효과적입니다. 문풍지·커튼 같은 단열 보강도 비용 대비 효과가 큽니다.</div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>연관 계산기</h2>
+      <div class="related">
+        <a class="rel-card" href="electric-bill.html"><span class="rel-ico" aria-hidden="true">⚡</span><span><b>전기요금 누진제 계산기</b><span>내 전기요금의 실제 누진 단계 확인</span></span></a>
+        <a class="rel-card" href="gas-bill.html"><span class="rel-ico" aria-hidden="true">🔥</span><span><b>도시가스 요금 계산기</b><span>가스보일러 예상 가스비 계산</span></span></a>
+        <a class="rel-card" href="boiler-roi.html"><span class="rel-ico" aria-hidden="true">♨️</span><span><b>보일러 교체 손익 계산기</b><span>콘덴싱 교체 회수 기간 따져보기</span></span></a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="fbrand"><img src="favicon.svg" alt="">생활·돈 계산기</div>
+        <p>도시가스·전기요금부터 급여 실수령액·퇴직금·세금까지 — 한국 생활 제도를 기준으로 만든 무료 계산기 모음입니다.</p>
+        <p class="disclaimer">이 사이트의 계산 결과는 공개된 요금표·세법·보험료율을 바탕으로 한 참고용 추정치입니다. 실제 청구 금액과 급여·세금은 한전·도시가스사 고지서, 회사 급여명세서, 국세청·공단 고지가 기준이며, 요금·요율·세법은 변경될 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>난방비·공과금 1탄</h4>
+        <ul>
+          <li><a href="gas-bill.html">도시가스 요금 계산기</a></li>
+          <li><a href="boiler-roi.html">보일러 교체 손익 계산기</a></li>
+          <li><a href="electric-bill.html">전기요금 누진제 계산기</a></li>
+          <li><a href="heating-compare.html">난방 방식별 요금 비교기</a></li>
+          <li><a href="utility-split.html">자취 공과금 정산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>급여·세금 2탄</h4>
+        <ul>
+          <li><a href="salary-net.html">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="severance-pay.html">퇴직금 계산기</a></li>
+          <li><a href="weekly-allowance.html">주휴수당·알바 급여 계산기</a></li>
+          <li><a href="freelancer-tax.html">프리랜서 3.3% 세금 계산기</a></li>
+          <li><a href="vat-calc.html">부가가치세·공급가액 역산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="terms.html">이용약관·면책조항</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2026</span> 생활·돈 계산기 · 모든 계산은 이용자 브라우저에서만 실행되며 입력값을 서버로 전송하지 않습니다.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function num(el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; }
+
+  function render() {
+    var days = Math.max(1, num($('days')));
+    var elecRate = Math.max(0, num($('elecRate')));
+    var gasRate = Math.max(0, num($('gasRate')));
+
+    var items = [
+      {key:'gas', name:'가스보일러', icon:'♨️', type:'gas', use:Math.max(0, num($('gasUse'))), hrs:Math.max(0, num($('gasHrs'))), unit:'㎥'},
+      {key:'mat', name:'온수매트', icon:'🛌', type:'elec', use:Math.max(0, num($('matW'))), hrs:Math.max(0, num($('matHrs'))), unit:'kWh'},
+      {key:'heater', name:'전기히터', icon:'🔥', type:'elec', use:Math.max(0, num($('heaterW'))), hrs:Math.max(0, num($('heaterHrs'))), unit:'kWh'},
+      {key:'aircon', name:'에어컨 난방', icon:'❄️', type:'elec', use:Math.max(0, num($('airW'))), hrs:Math.max(0, num($('airHrs'))), unit:'kWh'}
+    ];
+    var elecKwh = 0;
+    items.forEach(function (it) {
+      if (it.type === 'gas') {
+        it.daily = it.use * it.hrs;          // ㎥/day
+        it.monthAmount = it.daily * days;    // ㎥
+        it.monthCost = it.monthAmount * gasRate;
+        it.hourCost = it.use * gasRate;
+      } else {
+        it.daily = it.use / 1000 * it.hrs;   // kWh/day
+        it.monthAmount = it.daily * days;    // kWh
+        it.monthCost = it.monthAmount * elecRate;
+        it.hourCost = it.use / 1000 * elecRate;
+        elecKwh += it.monthAmount;
+      }
+    });
+    var valid = items.filter(function (it) { return it.monthCost > 0; });
+    var sorted = items.slice().sort(function (a, b) { return a.monthCost - b.monthCost; });
+    var cheapest = sorted[0], priciest = sorted[sorted.length - 1];
+    var minCost = valid.length ? valid.reduce(function (m, it) { return Math.min(m, it.monthCost); }, Infinity) : 0;
+    var maxCost = Math.max.apply(null, items.map(function (it) { return it.monthCost; }));
+
+    $('resCheapest').textContent = (cheapest.monthCost > 0 ? cheapest.icon + ' ' + cheapest.name : '–');
+    $('resSub').textContent = cheapest.monthCost > 0 ? ('하루 ' + cheapest.hrs + '시간 · ' + days + '일 기준, 시간당 약 ' + fmtInt(cheapest.hourCost) + '원') : '소비량과 사용 시간을 입력하세요.';
+    $('resMonth').textContent = fmtWon(cheapest.monthCost);
+    $('resDay').textContent = fmtWon(cheapest.monthCost / days);
+    $('resMax').textContent = priciest.monthCost > 0 ? (priciest.icon + ' ' + priciest.name + ' ' + fmtWon(priciest.monthCost)) : '–';
+    $('resDiff').textContent = maxCost > 0 ? '약 ' + (minCost > 0 ? (maxCost / minCost).toFixed(1) + '배 (' + fmtWon(maxCost - minCost) + ')' : fmtWon(maxCost)) : '–';
+
+    var html = '';
+    sorted.forEach(function (it, i) {
+      var pct = maxCost > 0 ? Math.max(3, it.monthCost / maxCost * 100) : 0;
+      var diffTxt = '';
+      if (it.monthCost > 0 && cheapest.monthCost > 0) {
+        diffTxt = i === 0 ? '가장 저렴' : '최저 대비 ' + (it.monthCost / cheapest.monthCost).toFixed(1) + '배 · +' + fmtWon(it.monthCost - cheapest.monthCost);
+      }
+      var amountTxt = it.type === 'gas'
+        ? it.monthAmount.toLocaleString('ko-KR', {maximumFractionDigits:1}) + '㎥'
+        : it.monthAmount.toLocaleString('ko-KR', {maximumFractionDigits:1}) + 'kWh';
+      html += '<div class="bar-item' + (i === 0 ? ' cheap rank1' : '') + '">' +
+        '<div class="bar-top"><b><span class="rank-badge">' + (i + 1) + '</span>' + it.icon + ' ' + it.name + '</b><span class="won">' + fmtWon(it.monthCost) + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+        '<div class="bar-sub">월 ' + amountTxt + ' · 시간당 약 ' + fmtInt(it.hourCost) + '원' + (diffTxt ? ' · ' + diffTxt : '') + '</div></div>';
+    });
+    $('bars').innerHTML = html;
+
+    $('elecSumText').textContent = '전기 난방기기(온수매트·전기히터·에어컨 난방)를 모두 이 조건대로 쓰면 한 달에 약 ' + elecKwh.toLocaleString('ko-KR', {maximumFractionDigits:0}) + 'kWh가 추가됩니다. 이는 이미 쓰고 있는 전기 사용량 위에 더해지는 양이에요.';
+    $('elecMeter').style.width = Math.min(100, elecKwh / 600 * 100).toFixed(1) + '%';
+  }
+
+  document.querySelectorAll('button[data-elec]').forEach(function (b) {
+    b.addEventListener('click', function () { $('elecRate').value = b.getAttribute('data-elec'); render(); });
+  });
+  ['days','elecRate','gasRate','gasUse','gasHrs','matW','matHrs','heaterW','heaterHrs','airW','airHrs'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

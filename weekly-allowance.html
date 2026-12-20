@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주휴수당·알바 급여 계산기 (2026·2027년 최저임금 반영) | 생활·돈 계산기</title>
+<meta name="description" content="시급과 1주 소정근로시간을 넣으면 주휴수당 발생 여부(주 15시간 이상)와 주휴수당·주급·월 예상 급여, 최저임금 위반 여부, 3.3% 원천징수 또는 4대보험 공제 후 실수령액을 계산합니다. 2026년 10,320원·2027년 10,700원 기준.">
+<meta name="keywords" content="주휴수당 계산기, 알바 급여 계산기, 아르바이트 시급 계산, 2026 최저임금 10320원, 2027 최저임금 10700원, 주 15시간 주휴수당, 3.3% 알바">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arc-kang.github.io/calc-hub/weekly-allowance.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·돈 계산기">
+<meta property="og:title" content="주휴수당·알바 급여 계산기 — 2026·2027년 최저임금 반영">
+<meta property="og:description" content="시급과 주 소정근로시간으로 주휴수당·주급·월급과 3.3% 또는 4대보험 공제 후 실수령액을 계산합니다.">
+<meta property="og:url" content="https://arc-kang.github.io/calc-hub/weekly-allowance.html">
+<meta property="og:image" content="https://arc-kang.github.io/calc-hub/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1c36">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE_HEAD -->
+<!-- Google AdSense: 사이트 승인 후 위 ADSENSE_HEAD 자리에 애드센스 스크립트를 넣고, 각 ADSENSE_SLOT_RESULT 위치에 광고 단위를 배치하세요. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "주휴수당·알바 급여 계산기",
+      "url": "https://arc-kang.github.io/calc-hub/weekly-allowance.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "시급과 주 소정근로시간으로 주휴수당 발생 여부, 주급·월급, 최저임금 위반 여부, 3.3% 또는 4대보험 공제 후 실수령액을 계산하는 무료 도구"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://arc-kang.github.io/calc-hub/"},
+        {"@type": "ListItem", "position": 2, "name": "급여·세금", "item": "https://arc-kang.github.io/calc-hub/index.html#pay"},
+        {"@type": "ListItem", "position": 3, "name": "주휴수당·알바 급여 계산기", "item": "https://arc-kang.github.io/calc-hub/weekly-allowance.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "주 15시간을 넘기면 무조건 주휴수당을 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "주휴수당은 4주를 평균으로 1주 소정근로시간이 15시간 이상이고, 그 주의 소정근로일을 개근하며, 근로관계가 유지되어야 발생합니다. 계약서상 주 14시간인데 연장근무로 그 주에 16시간을 일한 경우에는 소정근로시간이 15시간 미만이라 주휴수당이 발생하지 않습니다. 반대로 소정근로일을 지각하거나 조퇴한 것은 결근이 아니므로 주휴수당은 정상 지급됩니다."}},
+        {"@type": "Question", "name": "주휴수당은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "주 40시간 미만 근로자는 ‘(1주 소정근로시간 ÷ 40시간) × 8시간 × 시급’으로 계산합니다. 주 20시간이면 주휴시간이 4시간이고, 2026년 최저시급 10,320원 기준 주휴수당은 41,280원입니다. 주 40시간 이상이면 주휴시간은 8시간으로 최대 82,560원(2026년)·85,600원(2027년)입니다."}},
+        {"@type": "Question", "name": "아르바이트인데 3.3%를 떼나요, 4대보험을 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "근로계약을 맺고 일하는 아르바이트생은 근로자이므로 3.3% 사업소득 원천징수 대상이 아니라 4대보험과 근로소득세(간이세액표)가 적용됩니다. 3.3%는 프리랜서처럼 사업소득(인적용역)을 지급받을 때 지급처가 떼는 세금입니다. 다만 주 15시간 미만 초단시간 근로자는 일부 사회보험이 제외될 수 있고, 사업장 조건에 따라 가입 여부가 달라집니다."}},
+        {"@type": "Question", "name": "2027년 최저임금은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "고용노동부고시 제2026-60호에 따라 2027년 1월 1일부터 12월 31일까지 적용되는 최저임금은 시간급 10,700원입니다. 2026년 10,320원보다 380원(3.7%) 인상된 금액이며, 주 40시간·월 209시간 기준 월 환산액은 2,236,300원, 1일 8시간 기준 일급은 85,600원입니다. 업종 구분 없이 모든 사업장에 동일하게 적용됩니다."}},
+        {"@type": "Question", "name": "월 예상 급여는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 한 달 평균 주 수인 4.345주(365일 ÷ 7일 ÷ 12개월)를 곱해 월 예상 급여를 구합니다. 주급 247,680원(2026년 최저시급·주 20시간)이면 월 약 1,076,229원입니다. 주 40시간 월급제 근로자는 관행적으로 209시간(주 48시간분 × 4.345)을 기준으로 월급을 계산하며, 2026년 최저임금 월 환산액은 2,156,880원, 2027년은 2,236,300원입니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="생활·돈 계산기 홈">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>생활·돈 계산기<small>2026~2027년 기준</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="index.html#pay" aria-current="page">급여·세금</a>
+      <a href="gas-bill.html">가스비</a>
+      <a href="electric-bill.html">전기요금</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container page-head">
+    <nav class="crumbs" aria-label="경로">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span>
+      <a href="index.html#pay">급여·세금</a><span aria-hidden="true">›</span>
+      <span aria-current="page">주휴수당·알바 급여 계산기</span>
+    </nav>
+    <h1>주휴수당·알바 급여 계산기</h1>
+    <p class="lead">시급과 1주 소정근로시간을 넣으면 주휴수당 발생 여부(주 15시간 이상)와 주휴수당·주급·월 예상 급여를 계산합니다. 2026년 최저임금 10,320원, 2027년 최저임금 10,700원과 비교해 최저임금 위반 여부도 확인하고, 3.3% 원천징수 또는 4대보험 공제 후 실수령액까지 보여 드립니다.</p>
+    <div class="badges">
+      <span class="badge orange">⏱️ 2026년 최저임금 10,320원 · 2027년 10,700원</span>
+      <span class="badge">주휴수당 = (주 소정시간 ÷ 40) × 8 × 시급</span>
+      <span class="badge">3.3% vs 4대보험+근로소득세 비교</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <section class="panel" aria-labelledby="p1-title">
+          <h2 class="panel-title" id="p1-title"><span class="num">1</span> 시급·근무시간 입력</h2>
+
+          <div class="field">
+            <label for="hourly">시급</label>
+            <div class="input-wrap has-suffix">
+              <input id="hourly" type="number" inputmode="numeric" min="0" step="10" value="10320">
+              <span class="suffix">원</span>
+            </div>
+            <div class="btn-row" role="group" aria-label="최저임금 빠른 선택">
+              <button type="button" class="btn sm" id="min2026">2026년 최저 10,320원</button>
+              <button type="button" class="btn sm" id="min2027">2027년 최저 10,700원</button>
+              <button type="button" class="btn sm" data-rate="12000">12,000원</button>
+              <button type="button" class="btn sm" data-rate="15000">15,000원</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="weeklyHours">1주 소정근로시간</label>
+              <div class="input-wrap has-suffix">
+                <input id="weeklyHours" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="20">
+                <span class="suffix">시간</span>
+              </div>
+              <span class="hint">근로계약서에 적힌 약정 근무시간(연장 제외)</span>
+            </div>
+            <div class="field">
+              <label for="rateYear">최저임금 기준 연도</label>
+              <div class="input-wrap">
+                <select id="rateYear">
+                  <option value="2026" selected>2026년 (10,320원)</option>
+                  <option value="2027">2027년 (10,700원)</option>
+                </select>
+              </div>
+              <span class="hint">4대보험 요율도 해당 연도 기준으로 계산</span>
+            </div>
+          </div>
+          <div class="btn-row" role="group" aria-label="자주 쓰는 주 근무시간" style="margin-top:-4px;margin-bottom:14px;">
+            <button type="button" class="btn sm" data-hours="15">15시간</button>
+            <button type="button" class="btn sm" data-hours="20">20시간</button>
+            <button type="button" class="btn sm" data-hours="25">25시간</button>
+            <button type="button" class="btn sm" data-hours="30">30시간</button>
+            <button type="button" class="btn sm" data-hours="40">40시간</button>
+          </div>
+
+          <div class="field">
+            <label for="deductMode">공제 방식</label>
+            <div class="input-wrap">
+              <select id="deductMode">
+                <option value="none" selected>공제 없음 (세전 금액 그대로)</option>
+                <option value="insurance">4대보험 + 근로소득세 (근로계약 알바)</option>
+                <option value="freelance">3.3% 원천징수 (프리랜서·사업소득)</option>
+              </select>
+            </div>
+            <span class="hint">아르바이트 근로계약이면 ‘4대보험 + 근로소득세’, 용역·프리랜서 계약이면 ‘3.3%’를 고르세요.</span>
+          </div>
+
+          <label class="check" style="margin-bottom:14px;">
+            <input type="checkbox" id="attended" checked>
+            <span>그 주 소정근로일을 결근 없이 개근했습니다 (지각·조퇴는 결근 아님)</span>
+          </label>
+
+          <div class="note">
+            <span aria-hidden="true">🔒</span>
+            <span>입력한 시급·근무시간은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-col" aria-live="polite">
+        <div class="result-card">
+          <div class="result-label">주급 합계 (주휴수당 포함, 세전)</div>
+          <div class="result-value" id="resWeekly">–<small>원</small></div>
+          <div class="result-sub" id="resSub">조건을 입력하세요.</div>
+          <div class="result-rows">
+            <div class="result-row"><span>주휴수당 (1주)</span><b id="resHoliday">–</b></div>
+            <div class="result-row"><span>근로분 주급</span><b id="resBaseWeek">–</b></div>
+            <div class="result-row"><span>월 예상 급여 (세전)</span><b id="resMonthGross">–</b></div>
+            <div class="result-row"><span>월 공제액</span><b id="resDeduct">–</b></div>
+            <div class="result-row hl"><span>월 실수령액</span><b id="resNet">–</b></div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <h3>주휴수당 · 주급 계산</h3>
+          <table class="btable">
+            <caption style="position:absolute;left:-9999px;">주휴수당 계산 내역</caption>
+            <tbody>
+              <tr><td>시급</td><td id="bdHourly">–</td></tr>
+              <tr><td>1주 소정근로시간</td><td id="bdHours">–</td></tr>
+              <tr><td>주휴수당 발생 여부<span class="sub" id="bdEligSub">–</span></td><td id="bdElig">–</td></tr>
+              <tr><td>주휴시간<span class="sub" id="bdHolHoursSub">–</span></td><td id="bdHolHours">–</td></tr>
+              <tr><td>주휴수당<span class="sub" id="bdHolidaySub">시급 × 주휴시간</span></td><td id="bdHoliday">–</td></tr>
+              <tr><td>근로분 주급<span class="sub" id="bdBaseSub">시급 × 주 소정근로시간</span></td><td id="bdBase">–</td></tr>
+              <tr class="total"><td>주급 합계 (세전)</td><td id="bdWeekly">–</td></tr>
+              <tr><td>월 환산<span class="sub">주급 × 4.345주 (365 ÷ 7 ÷ 12)</span></td><td id="bdMonthGross">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="breakdown">
+          <h3>공제 후 월 실수령액</h3>
+          <table class="btable">
+            <tbody>
+              <tr><td>월 예상 급여 (세전)</td><td id="ddGross">–</td></tr>
+              <tr id="rowPension" hidden><td>국민연금<span class="sub" id="ddPensionSub">–</span></td><td id="ddPension">–</td></tr>
+              <tr id="rowHealth" hidden><td>건강보험<span class="sub" id="ddHealthSub">–</span></td><td id="ddHealth">–</td></tr>
+              <tr id="rowLtc" hidden><td>장기요양보험<span class="sub" id="ddLtcSub">–</span></td><td id="ddLtc">–</td></tr>
+              <tr id="rowEmp" hidden><td>고용보험<span class="sub" id="ddEmpSub">–</span></td><td id="ddEmp">–</td></tr>
+              <tr id="rowTax" hidden><td>근로소득세<span class="sub">2026년 간이세액표 · 가족 1명</span></td><td id="ddTax">–</td></tr>
+              <tr id="rowLocal" hidden><td>지방소득세<span class="sub">근로소득세의 10%</span></td><td id="ddLocal">–</td></tr>
+              <tr id="rowFreeTax" hidden><td>소득세 원천징수<span class="sub" id="ddFreeTaxSub">3%</span></td><td id="ddFreeTax">–</td></tr>
+              <tr id="rowFreeLocal" hidden><td>지방소득세 원천징수<span class="sub" id="ddFreeLocalSub">0.3%</span></td><td id="ddFreeLocal">–</td></tr>
+              <tr class="total"><td>월 공제 합계</td><td id="ddTotal">–</td></tr>
+              <tr class="total"><td>월 실수령액</td><td id="ddNet">–</td></tr>
+            </tbody>
+          </table>
+          <div class="note" id="deductNote"><span aria-hidden="true">💡</span><span>–</span></div>
+        </div>
+
+        <div class="breakdown">
+          <h3>최저임금 비교</h3>
+          <div class="note" id="minWageNote"><span aria-hidden="true">ℹ️</span><span>–</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADSENSE_SLOT_RESULT -->
+  <div class="ad-slot" data-ad-slot="result"></div>
+
+  <article class="container prose">
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>주휴수당 계산 공식 — 주 15시간이 기준선</h2>
+      <p>주휴수당은 근로자가 1주 동안 소정근로일을 개근하면 유급으로 쉬는 주휴일의 임금을 말합니다. 근로기준법 제55조와 같은 법 시행령 제30조에 따라 <strong>4주를 평균으로 1주 소정근로시간이 15시간 이상</strong>인 근로자에게 발생합니다. 15시간 미만인 초단시간 근로자는 주휴일과 연차유급휴가 규정이 적용되지 않습니다.</p>
+      <pre class="formula">주휴시간  = (1주 소정근로시간 ÷ 40시간) × 8시간  (40시간 초과분은 제외, 최대 8시간)
+주휴수당  = 시급 × 주휴시간
+주급 합계 = 시급 × 1주 소정근로시간 + 주휴수당
+월 예상 급여 = 주급 합계 × 4.345주  (365일 ÷ 7일 ÷ 12개월)</pre>
+      <p>예를 들어 2026년 최저시급 10,320원으로 주 20시간 일하면 주휴시간은 (20 ÷ 40) × 8 = 4시간이고, 주휴수당은 10,320원 × 4시간 = 41,280원입니다. 여기에 근로분 주급 20시간 × 10,320원 = 206,400원을 더하면 한 주에 247,680원, 월 평균(×4.345주)으로는 약 1,076,229원이 됩니다. 주 15시간 경계에서 주휴수당이 갑자기 붙기 때문에, 같은 시급이라도 주 14시간과 주 15시간의 월 급여 차이가 꽤 큽니다.</p>
+      <p>주휴수당이 발생하려면 세 가지를 모두 채워야 합니다. 첫째, 4주 평균 1주 소정근로시간이 15시간 이상이어야 합니다. 둘째, 그 주의 소정근로일을 개근해야 합니다. 지각이나 조퇴는 결근으로 보지 않으므로 주휴수당이 줄거나 사라지지 않습니다. 셋째, 그 주 동안 근로관계가 유지되어야 합니다. 2021년 이후 고용노동부 해석은 마지막 주라도 1주 동안 근로관계가 이어지고 개근했다면 다음 주 근무가 없어도 주휴수당이 발생한다고 봅니다. 5인 미만 사업장에도 주휴수당은 적용됩니다.</p>
+
+      <h3>2026년·2027년 최저임금과 주휴수당 기준표</h3>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>구분</th><th class="num">2026년</th><th class="num">2027년</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td><b>시간급 최저임금</b></td><td class="num"><b>10,320원</b></td><td class="num"><b>10,700원</b></td><td>2027년은 +380원(3.7%) 인상, 고용노동부고시 제2026-60호</td></tr>
+            <tr><td>일급 (8시간)</td><td class="num">82,560원</td><td class="num">85,600원</td><td>10,320×8 / 10,700×8</td></tr>
+            <tr><td>주휴수당 (주 40시간)</td><td class="num">82,560원</td><td class="num">85,600원</td><td>주휴 8시간 × 시급</td></tr>
+            <tr><td>월 환산액 (209시간)</td><td class="num">2,156,880원</td><td class="num">2,236,300원</td><td>주 40시간·유급 주휴 8시간 포함</td></tr>
+            <tr><td>주휴 포함 실효 시급</td><td class="num">12,384원</td><td class="num">12,840원</td><td>시급 × 1.2 (주 40시간 기준)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>주 소정근로시간별 주휴수당·주급·월 예상액 (최저임금 기준)</h3>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>주 소정시간</th><th class="num">주휴시간</th><th class="num">주휴수당</th><th class="num">주급 합계</th><th class="num">월 예상액</th><th class="num">2027년 주급</th></tr></thead>
+          <tbody>
+            <tr><td>14시간 (15시간 미만)</td><td class="num">0시간</td><td class="num">0원</td><td class="num">144,480원</td><td class="num">627,800원</td><td class="num">149,800원</td></tr>
+            <tr><td>15시간</td><td class="num">3시간</td><td class="num">30,960원</td><td class="num">185,760원</td><td class="num">807,171원</td><td class="num">192,600원</td></tr>
+            <tr><td>20시간</td><td class="num">4시간</td><td class="num">41,280원</td><td class="num">247,680원</td><td class="num">1,076,229원</td><td class="num">256,800원</td></tr>
+            <tr><td>25시간</td><td class="num">5시간</td><td class="num">51,600원</td><td class="num">309,600원</td><td class="num">1,345,286원</td><td class="num">321,000원</td></tr>
+            <tr><td>30시간</td><td class="num">6시간</td><td class="num">61,920원</td><td class="num">371,520원</td><td class="num">1,614,343원</td><td class="num">385,200원</td></tr>
+            <tr><td>35시간</td><td class="num">7시간</td><td class="num">72,240원</td><td class="num">433,440원</td><td class="num">1,883,400원</td><td class="num">449,400원</td></tr>
+            <tr><td>40시간</td><td class="num">8시간</td><td class="num">82,560원</td><td class="num">495,360원</td><td class="num">2,152,457원</td><td class="num">513,600원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>표의 월 예상액은 주급 × 4.345주로 계산한 참고값입니다. 주 40시간 월급제 근로자는 관행적으로 한 달 기준시간을 209시간(주 48시간분 × 4.345, 반올림)으로 잡아 월급을 정하므로, 2026년 최저임금 월 환산액은 2,156,880원, 2027년은 2,236,300원입니다. 시급제라면 표의 주급 합계가 기준이고, 월급제라면 계약서에 정한 월급이 최저임금 월 환산액 이상인지 확인하면 됩니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>알바 3.3%와 4대보험, 무엇을 공제하나</h2>
+      <p>같은 알바라도 계약 형태에 따라 공제 방식이 완전히 다릅니다. <strong>근로계약</strong>을 맺고 회사의 지휘·감독 아래 일하는 아르바이트는 근로자이므로 4대보험과 근로소득세(간이세액표)가 적용되고, <strong>프리랜서·용역계약</strong>은 사업소득으로 3.3%를 원천징수합니다.</p>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>구분</th><th>근로계약 알바 (근로자)</th><th>프리랜서·용역 (사업소득)</th></tr></thead>
+          <tbody>
+            <tr><td><b>공제 항목</b></td><td>4대보험 + 근로소득세 + 지방소득세</td><td>소득세 3% + 지방소득세 0.3% = 3.3%</td></tr>
+            <tr><td><b>2026년 요율</b></td><td>국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%</td><td>3.3% (2026년 지급분)</td></tr>
+            <tr><td><b>2027년 요율</b></td><td>국민연금 5.0%, 건강보험 3.595%(동결), 장기요양 13.90%, 고용보험 0.9%</td><td>2.2% 예정 (소득세 2%+지방 0.2%, 2026.12.2 국회 통과·공포 전)</td></tr>
+            <tr><td><b>소득세</b></td><td>간이세액표. 월급여 77만 원 미만은 0원인 경우가 많음</td><td>지급액의 3%를 매번 원천징수</td></tr>
+            <tr><td><b>연말·5월 정산</b></td><td>다음 해 2월 연말정산</td><td>다음 해 5월 종합소득세 신고 후 환급·추가납부</td></tr>
+            <tr><td><b>추가 부담</b></td><td>없음(퇴직금 요건 충족 시 퇴직금 별도)</td><td>지역가입 건강보험료 등 별도 부담 가능</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>2026년 12월 2일 국회 본회의를 통과한 세법개정안은 2027년 1월 1일 이후 지급분부터 인적용역 사업소득의 원천징수세율을 소득세 3%에서 2%(지방소득세 포함 3.3% → 2.2%)로 낮추는 내용을 담고 있습니다. 보험모집인·방문판매원·음료품배달원 등은 3%를 유지하는 것으로 알려졌고, 아직 공포 전이라 정확한 적용 범위는 시행 법령을 확인해야 합니다. 원천징수를 적게 떼면 5월 종합소득세 정산 때 돌려받을 환급은 줄거나 추가 납부가 커질 수 있습니다.</p>
+      <p>또 하나 중요한 점은 <strong>주휴수당은 근로자에게 발생하는 권리</strong>라는 것입니다. 3.3% 사업소득으로 계약한 프리랜서는 근로기준법상 근로자가 아니어서 주휴수당 대상이 아닐 수 있습니다. 이 계산기의 3.3% 모드는 “같은 금액을 3.3% 원천징수했을 때의 실수령액”을 참고로 보여주는 것이니, 계약 형태가 근로계약인지 용역계약인지 먼저 확인하세요.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>알바 급여 계산 실전 팁</h2>
+      <div class="tip-grid">
+        <div class="tip"><span class="tip-n">1</span><h3>계약서의 ‘소정근로시간’이 기준</h3><p>주휴수당과 최저임금은 실제로 일한 시간이 아니라 근로계약서에 적힌 소정근로시간으로 판단합니다. 계약서와 근무표를 사진으로 남겨 두세요.</p></div>
+        <div class="tip"><span class="tip-n">2</span><h3>주 15시간 근처라면 계약 시간 확인</h3><p>주 14시간과 15시간은 주휴수당 유무를 가릅니다. 2027년 최저시급 기준 주 15시간이면 주급이 192,600원으로 주 14시간(149,800원)보다 42,800원 많습니다.</p></div>
+        <div class="tip"><span class="tip-n">3</span><h3>지각·조퇴는 결근이 아님</h3><p>소정근로일에 출근했다면 지각·조퇴가 있어도 주휴수당은 정상 지급됩니다. 다만 실제 근로시간에 따른 시급은 줄어들 수 있습니다.</p></div>
+        <div class="tip"><span class="tip-n">4</span><h3>월급제는 209시간으로 환산</h3><p>주 40시간 월급제는 209시간을 기준으로 시급을 역산해 최저임금 이상인지 확인합니다. 2026년 2,156,880원, 2027년 2,236,300원이 최저 월급입니다.</p></div>
+        <div class="tip"><span class="tip-n">5</span><h3>4대보험 공제는 월 단위로</h3><p>주급에서 바로 4대보험을 빼지 않고 월 예상 급여(주급 × 4.345주)를 기준으로 계산합니다. 실제 보험료는 월 보수월액 기준이라 차이가 날 수 있습니다.</p></div>
+        <div class="tip"><span class="tip-n">6</span><h3>최저임금 위반은 신고 대상</h3><p>시급이 최저임금보다 낮으면 사업장 관할 고용노동청에 진정할 수 있습니다. 2027년 최저임금은 10,700원으로 확정·고시되었습니다.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>주의사항 — 참고용 추정치입니다</h2>
+      <ul>
+        <li><strong>월 예상액은 평균 주 수 기준입니다.</strong> 한 달은 4주가 아니라 약 4.345주(365 ÷ 7 ÷ 12)이므로 주급 × 4.345로 환산했습니다. 월급제 근로자는 회사가 정한 월 기준시간(209시간 등)에 따라 금액이 달라집니다.</li>
+        <li><strong>4대보험 가입 여부는 사업장·근로시간에 따라 달라집니다.</strong> 주 15시간 미만 초단시간 근로자는 고용보험·건강보험 등에서 제외될 수 있고, 국민연금은 월 8일 미만 근로 시 적용 여부가 달라질 수 있습니다. 실제 공제액은 급여명세서를 기준으로 하세요.</li>
+        <li><strong>근로소득세는 가족 1명 기준으로 단순화했습니다.</strong> 실제 간이세액표 세액은 부양가족 수와 8~20세 자녀 수에 따라 달라집니다. 정확한 월급 실수령액은 ‘연봉·월급 실수령액 계산기’에서 확인하세요.</li>
+        <li><strong>3.3% 원천징수는 사업소득 기준입니다.</strong> 근로계약을 맺은 아르바이트에 3.3%를 적용하는 것은 잘못된 처리일 수 있습니다. 실제 계약 형태와 지급명세서를 확인하세요.</li>
+        <li><strong>최저임금·세법은 바뀔 수 있습니다.</strong> 2026년 10,320원, 2027년 10,700원은 고용노동부 고시 기준이고, 2027년 원천징수세율 2% 인하는 2026년 12월 2일 국회를 통과했으나 공포 전입니다. 수당·가산수당(연장·야간·휴일)과 퇴직금은 이 계산기에 반영되지 않았습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>주 15시간을 넘기면 무조건 주휴수당을 받나요?</summary>
+          <div class="faq-a">주휴수당은 4주를 평균으로 1주 소정근로시간이 15시간 이상이고, 그 주의 소정근로일을 개근하며, 근로관계가 유지되어야 발생합니다. 계약서상 주 14시간인데 연장근무로 그 주에 16시간을 일한 경우에는 소정근로시간이 15시간 미만이라 주휴수당이 발생하지 않습니다. 반대로 소정근로일을 지각하거나 조퇴한 것은 결근이 아니므로 주휴수당은 정상 지급됩니다.</div>
+        </details>
+        <details class="faq">
+          <summary>주휴수당은 어떻게 계산하나요?</summary>
+          <div class="faq-a">주 40시간 미만 근로자는 ‘(1주 소정근로시간 ÷ 40시간) × 8시간 × 시급’으로 계산합니다. 주 20시간이면 주휴시간이 4시간이고, 2026년 최저시급 10,320원 기준 주휴수당은 41,280원입니다. 주 40시간 이상이면 주휴시간은 8시간으로 최대 82,560원(2026년)·85,600원(2027년)입니다.</div>
+        </details>
+        <details class="faq">
+          <summary>아르바이트인데 3.3%를 떼나요, 4대보험을 내나요?</summary>
+          <div class="faq-a">근로계약을 맺고 일하는 아르바이트생은 근로자이므로 3.3% 사업소득 원천징수 대상이 아니라 4대보험과 근로소득세(간이세액표)가 적용됩니다. 3.3%는 프리랜서처럼 사업소득(인적용역)을 지급받을 때 지급처가 떼는 세금입니다. 다만 주 15시간 미만 초단시간 근로자는 일부 사회보험이 제외될 수 있고, 사업장 조건에 따라 가입 여부가 달라집니다.</div>
+        </details>
+        <details class="faq">
+          <summary>2027년 최저임금은 얼마인가요?</summary>
+          <div class="faq-a">고용노동부고시 제2026-60호에 따라 2027년 1월 1일부터 12월 31일까지 적용되는 최저임금은 시간급 10,700원입니다. 2026년 10,320원보다 380원(3.7%) 인상된 금액이며, 주 40시간·월 209시간 기준 월 환산액은 2,236,300원, 1일 8시간 기준 일급은 85,600원입니다. 업종 구분 없이 모든 사업장에 동일하게 적용됩니다.</div>
+        </details>
+        <details class="faq">
+          <summary>월 예상 급여는 어떻게 계산하나요?</summary>
+          <div class="faq-a">이 계산기는 한 달 평균 주 수인 4.345주(365일 ÷ 7일 ÷ 12개월)를 곱해 월 예상 급여를 구합니다. 주급 247,680원(2026년 최저시급·주 20시간)이면 월 약 1,076,229원입니다. 주 40시간 월급제 근로자는 관행적으로 209시간(주 48시간분 × 4.345)을 기준으로 월급을 계산하며, 2026년 최저임금 월 환산액은 2,156,880원, 2027년은 2,236,300원입니다.</div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>연관 계산기</h2>
+      <div class="related">
+        <a class="rel-card" href="salary-net.html"><span class="rel-ico" aria-hidden="true">💰</span><span><b>연봉·월급 실수령액 계산기</b><span>4대보험·근로소득세 공제 후 월 실수령액</span></span></a>
+        <a class="rel-card" href="freelancer-tax.html"><span class="rel-ico" aria-hidden="true">💼</span><span><b>프리랜서 3.3% 세금 계산기</b><span>원천징수 역산과 종합소득세 환급 예상</span></span></a>
+        <a class="rel-card" href="severance-pay.html"><span class="rel-ico" aria-hidden="true">🧾</span><span><b>퇴직금 계산기</b><span>아르바이트 퇴직 시 평균임금·퇴직금 계산</span></span></a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="fbrand"><img src="favicon.svg" alt="">생활·돈 계산기</div>
+        <p>도시가스·전기요금부터 급여 실수령액·퇴직금·세금까지 — 한국 생활 제도를 기준으로 만든 무료 계산기 모음입니다.</p>
+        <p class="disclaimer">이 사이트의 계산 결과는 공개된 요금표·세법·보험료율을 바탕으로 한 참고용 추정치입니다. 실제 청구 금액과 급여·세금은 한전·도시가스사 고지서, 회사 급여명세서, 국세청·공단 고지가 기준이며, 요금·요율·세법은 변경될 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>난방비·공과금 1탄</h4>
+        <ul>
+          <li><a href="gas-bill.html">도시가스 요금 계산기</a></li>
+          <li><a href="boiler-roi.html">보일러 교체 손익 계산기</a></li>
+          <li><a href="electric-bill.html">전기요금 누진제 계산기</a></li>
+          <li><a href="heating-compare.html">난방 방식별 요금 비교기</a></li>
+          <li><a href="utility-split.html">자취 공과금 정산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>급여·세금 2탄</h4>
+        <ul>
+          <li><a href="salary-net.html">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="severance-pay.html">퇴직금 계산기</a></li>
+          <li><a href="weekly-allowance.html">주휴수당·알바 급여 계산기</a></li>
+          <li><a href="freelancer-tax.html">프리랜서 3.3% 세금 계산기</a></li>
+          <li><a href="vat-calc.html">부가가치세·공급가액 역산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="terms.html">이용약관·면책조항</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2026</span> 생활·돈 계산기 · 모든 계산은 이용자 브라우저에서만 실행되며 입력값을 서버로 전송하지 않습니다.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/payroll.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var hourlyEl = $('hourly'), hoursEl = $('weeklyHours'), yearEl = $('rateYear');
+  var modeEl = $('deductMode'), attendedEl = $('attended');
+
+  function num(el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; }
+  function setVal(el, v) { el.value = v; render(); }
+
+  $('min2026').addEventListener('click', function () { yearEl.value = '2026'; setVal(hourlyEl, 10320); });
+  $('min2027').addEventListener('click', function () { yearEl.value = '2027'; setVal(hourlyEl, 10700); });
+  document.querySelectorAll('button[data-rate]').forEach(function (b) {
+    b.addEventListener('click', function () { setVal(hourlyEl, b.getAttribute('data-rate')); });
+  });
+  document.querySelectorAll('button[data-hours]').forEach(function (b) {
+    b.addEventListener('click', function () { setVal(hoursEl, b.getAttribute('data-hours')); });
+  });
+
+  function show(id, on) { $(id).hidden = !on; }
+
+  function render() {
+    var hourly = Math.max(0, num(hourlyEl));
+    var hours = Math.max(0, num(hoursEl));
+    var year = yearEl.value;
+    var MW = window.KRPayroll.MIN_WAGE[year];
+    var attended = attendedEl.checked;
+    var eligible = hours >= 15 && attended;
+    var holidayHours = eligible ? Math.min(hours, 40) / 40 * 8 : 0;
+    var weeklyBase = hourly * hours;
+    var weeklyHoliday = hourly * holidayHours;
+    var weeklyTotal = weeklyBase + weeklyHoliday;
+    var monthGross = weeklyTotal * 365 / 7 / 12;
+
+    var mode = modeEl.value;
+    var deduct = 0, net = monthGross, line = '';
+    var ins = null, tax = 0, local = 0, freeTax = 0, freeLocal = 0;
+    if (mode === 'insurance') {
+      var r = window.KRPayroll.salaryNet({ monthlyGross: monthGross, nonTaxable: 0, dependents: 1, children: 0, year: year });
+      ins = r; deduct = r.totalDeduction; net = r.net;
+      tax = r.incomeTax; local = r.localTax;
+      line = '근로계약 기준 4대보험 근로자 부담과 2026년 간이세액표(가족 1명)를 반영했습니다. 부양가족·자녀가 있으면 실제 소득세는 더 줄어듭니다.';
+    } else if (mode === 'freelance') {
+      freeTax = Math.floor(monthGross * 0.03);
+      freeLocal = Math.floor(freeTax * 0.1);
+      deduct = freeTax + freeLocal;
+      net = monthGross - deduct;
+      line = '2026년 지급분 사업소득 원천징수 3.3%(소득세 3%+지방소득세 0.3%) 기준입니다. 5월 종합소득세 신고에서 경비율·공제에 따라 환급 또는 추가 납부가 달라집니다.';
+    } else {
+      line = '공제하지 않은 세전 금액입니다. 실제 입금액은 계약 형태에 따라 4대보험·근로소득세 또는 3.3%가 공제됩니다.';
+    }
+
+    $('resWeekly').innerHTML = fmtInt(weeklyTotal) + '<small>원</small>';
+    var eligText = hours < 15 ? '주 15시간 미만으로 주휴수당 미발생' : (!attended ? '결근으로 이번 주 주휴수당 미발생' : '주 15시간 이상·개근으로 발생');
+    $('resSub').textContent = '주 ' + hours.toLocaleString('ko-KR') + '시간 · 주휴 ' + holidayHours.toLocaleString('ko-KR', {maximumFractionDigits:1}) + '시간 · ' + eligText;
+    $('resHoliday').textContent = fmtWon(weeklyHoliday);
+    $('resBaseWeek').textContent = fmtWon(weeklyBase);
+    $('resMonthGross').textContent = fmtWon(monthGross);
+    $('resDeduct').textContent = mode === 'none' ? '0원 (공제 없음)' : ('−' + fmtWon(deduct));
+    $('resNet').textContent = fmtWon(net);
+
+    $('bdHourly').textContent = fmtWon(hourly);
+    $('bdHours').textContent = hours.toLocaleString('ko-KR') + '시간';
+    $('bdEligSub').textContent = '4주 평균 15시간 이상 + 소정근로일 개근';
+    $('bdElig').textContent = eligible ? '발생' : '미발생';
+    $('bdHolHoursSub').textContent = hours > 40 ? '40시간 초과분 제외(최대 8시간)' : '(' + hours.toLocaleString('ko-KR') + ' ÷ 40) × 8';
+    $('bdHolHours').textContent = holidayHours.toLocaleString('ko-KR', {maximumFractionDigits:1}) + '시간';
+    $('bdHolidaySub').textContent = fmtInt(hourly) + '원 × ' + holidayHours.toLocaleString('ko-KR', {maximumFractionDigits:2}) + '시간';
+    $('bdHoliday').textContent = fmtWon(weeklyHoliday);
+    $('bdBaseSub').textContent = fmtInt(hourly) + '원 × ' + hours.toLocaleString('ko-KR') + '시간';
+    $('bdBase').textContent = fmtWon(weeklyBase);
+    $('bdWeekly').textContent = fmtWon(weeklyTotal);
+    $('bdMonthGross').textContent = fmtWon(monthGross);
+
+    $('ddGross').textContent = fmtWon(monthGross);
+    var insMode = mode === 'insurance', freeMode = mode === 'freelance';
+    show('rowPension', insMode); show('rowHealth', insMode); show('rowLtc', insMode);
+    show('rowEmp', insMode); show('rowTax', insMode); show('rowLocal', insMode);
+    show('rowFreeTax', freeMode); show('rowFreeLocal', freeMode);
+    if (insMode && ins) {
+      var R = window.KRPayroll.RATES[year];
+      $('ddPensionSub').textContent = '월 급여 × ' + (R.pension * 100).toFixed(2) + '%';
+      $('ddPension').textContent = '−' + fmtWon(ins.pension);
+      $('ddHealthSub').textContent = '월 급여 × ' + (R.health * 100).toFixed(3) + '%';
+      $('ddHealth').textContent = '−' + fmtWon(ins.health);
+      $('ddLtcSub').textContent = '건강보험료 × ' + (R.ltcRatio * 100).toFixed(2) + '%';
+      $('ddLtc').textContent = '−' + fmtWon(ins.ltc);
+      $('ddEmpSub').textContent = '월 급여 × ' + (R.employment * 100).toFixed(1) + '%';
+      $('ddEmp').textContent = '−' + fmtWon(ins.employment);
+      $('ddTax').textContent = '−' + fmtWon(tax);
+      $('ddLocal').textContent = '−' + fmtWon(local);
+    }
+    if (freeMode) {
+      $('ddFreeTaxSub').textContent = '월 급여 × 3%';
+      $('ddFreeTax').textContent = '−' + fmtWon(freeTax);
+      $('ddFreeLocalSub').textContent = '소득세 × 10% (0.3%)';
+      $('ddFreeLocal').textContent = '−' + fmtWon(freeLocal);
+    }
+    $('ddTotal').textContent = '−' + fmtWon(deduct);
+    $('ddNet').textContent = fmtWon(net);
+    $('deductNote').querySelector('span:last-child').textContent = line;
+
+    var mn = $('minWageNote');
+    if (hourly < MW.hourly) {
+      mn.className = 'note warn';
+      mn.querySelector('span:first-child').textContent = '⚠️';
+      mn.querySelector('span:last-child').textContent = year + '년 최저임금 ' + fmtInt(MW.hourly) + '원보다 시급이 ' + fmtInt(MW.hourly - hourly) + '원 낮습니다. 최저임금법 위반에 해당할 수 있으니 사업장 관할 고용노동청(1350)에 상담해 보세요.';
+    } else {
+      mn.className = 'note good';
+      mn.querySelector('span:first-child').textContent = '✅';
+      mn.querySelector('span:last-child').textContent = '시급이 ' + year + '년 최저임금(' + fmtInt(MW.hourly) + '원) 이상입니다. 주 40시간 기준 월 환산 최저임금은 ' + fmtWon(MW.monthly) + '입니다.';
+    }
+  }
+
+  hourlyEl.addEventListener('input', render);
+  hoursEl.addEventListener('input', render);
+  yearEl.addEventListener('change', render);
+  modeEl.addEventListener('change', render);
+  attendedEl.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

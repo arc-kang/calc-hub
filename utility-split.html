@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>원룸·자취 공과금 일할·N빵 정산기 — 입주·퇴거 일수 계산 + 카톡 문구 | 생활·돈 계산기</title>
+<meta name="description" content="전기요금·도시가스·수도·인터넷 같은 공과금을 입주·퇴거 일수에 따른 일할 계산이나 N빵으로 나누는 정산기입니다. 기간 일수 자동 계산, 반올림 조정, 카톡 복붙용 정산 문구 생성까지 무료로.">
+<meta name="keywords" content="공과금 N빵, 자취 공과금 정산, 관리비 일할 계산, 원룸 공과금 나누기, 전기세 N빵, 룸메 공과금 계산, 입주 퇴거 일할">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arc-kang.github.io/calc-hub/utility-split.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·돈 계산기">
+<meta property="og:title" content="원룸·자취 공과금 일할·N빵 정산기 — 카톡 복붙 문구까지">
+<meta property="og:description" content="공과금을 거주일수 비례로 나누고 카톡 정산 문구를 만들어 드립니다.">
+<meta property="og:url" content="https://arc-kang.github.io/calc-hub/utility-split.html">
+<meta property="og:image" content="https://arc-kang.github.io/calc-hub/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1c36">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE_HEAD -->
+<!-- Google AdSense: 사이트 승인 후 위 ADSENSE_HEAD 자리에 애드센스 스크립트를 넣고, 각 ADSENSE_SLOT_RESULT 위치에 광고 단위를 배치하세요. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "원룸·자취 공과금 일할·N빵 정산기",
+      "url": "https://arc-kang.github.io/calc-hub/utility-split.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "전기·가스·수도·인터넷 공과금을 입주·퇴거 일수 기반 일할 계산 또는 N빵으로 정산하고 카톡 복붙용 문구를 만드는 무료 도구"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://arc-kang.github.io/calc-hub/"},
+        {"@type": "ListItem", "position": 2, "name": "난방비·공과금", "item": "https://arc-kang.github.io/calc-hub/#calculators"},
+        {"@type": "ListItem", "position": 3, "name": "자취 공과금 정산기", "item": "https://arc-kang.github.io/calc-hub/utility-split.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "입주일과 퇴거일도 거주 일수에 포함되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 입주일과 퇴거일을 모두 거주 일수에 포함합니다(예: 11월 1일 입주~11월 30일 퇴거 = 30일). 실제 정산에서는 ‘입주일은 포함, 퇴거일은 제외’처럼 방마다 관행이 다를 수 있으니, 정산 전에 룸메이트와 기준을 한 번 맞춰 두는 것이 좋습니다."}},
+        {"@type": "Question", "name": "N빵(균등 분할)과 일할 계산(거주일수 비례) 중 뭐가 공평한가요?", "acceptedAnswer": {"@type": "Answer", "text": "모두가 같은 기간 내내 거주했다면 둘의 결과는 같습니다. 중간에 입주하거나 먼저 나가는 사람이 있으면 전기·가스·수도처럼 매일 쓰는 요금은 거주일수 비례(일할)가 더 공평하고, 인터넷·TV 수신료처럼 인원과 무관하게 고정인 요금은 N빵이 자연스럽습니다. 이 계산기는 항목별로 나누지 않고 전체 합계에 한 가지 방식을 적용하므로, 고정비가 큰 경우에는 N빵 쪽이 무난합니다."}},
+        {"@type": "Question", "name": "검침일이 월초·월말과 다르면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "고지서에 적힌 ‘사용 기간’을 이 계산기의 정산 기간에 그대로 넣으면 됩니다. 예를 들어 11월 5일~12월 4일 사용분 고지서라면 정산 기간을 그렇게 잡고, 각자의 입주일·퇴거일도 같은 달력 기준으로 넣으세요. 이 계산기는 날짜만 보고 일수를 세므로 검침일이 며칠이든 동일하게 계산됩니다."}},
+        {"@type": "Question", "name": "한 명이 중간에 나가고 새 사람이 들어왔는데 어떻게 입력하나요?", "acceptedAnswer": {"@type": "Answer", "text": "나간 사람과 새로 들어온 사람을 각각 한 줄씩 추가하고, 각자의 입주일·퇴거일을 넣으면 됩니다. 거주일수 비례 모드에서는 ‘개인 거주일수 ÷ 전체 인원의 거주일수 합’으로 자동 배분되므로, 중간에 교대가 일어나도 겹치지 않게 나눠집니다."}},
+        {"@type": "Question", "name": "나눈 금액에 1원 단위 차이가 생기면 어떻게 처리하나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 각자 부담액을 원 단위로 반올림한 뒤 생긴 차액을 첫 번째 사람의 금액에 더하거나 빼서 합계가 총액과 정확히 일치하도록 맞춥니다. 결과 아래 안내에 어느 사람에게 차액이 조정됐는지 표시됩니다."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  .person-row .input-wrap input[type="date"]{font-size:13.5px; padding:0 8px; min-width:0; width:100%; -webkit-appearance:none; appearance:none}
+  .settle-list{display:grid; gap:10px}
+  .settle-item{border:1px solid var(--line); border-radius:14px; padding:14px 15px; background:var(--surface)}
+  .settle-item.owner{border-color:#f3c4ad; background:#fffaf6}
+  .settle-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+  .settle-name{font-size:15px; font-weight:800; color:var(--ink)}
+  .settle-name small{font-weight:600; color:var(--muted); font-size:12.5px; margin-left:6px}
+  .settle-amt{font-size:19px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .settle-meta{font-size:12.5px; color:var(--muted); margin-top:2px}
+  .settle-break{font-size:12.5px; color:var(--body); margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); line-height:1.6}
+  @media (max-width: 600px){
+    .person-row{grid-template-columns:1fr 1fr 34px}
+    .person-row .field:first-child{grid-column:1 / -1}
+    .person-row .row-del{align-self:end; margin-bottom:4px}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="생활·돈 계산기 홈">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>생활·돈 계산기<small>2026년 12월 요금 기준</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="index.html#pay">급여·세금</a>
+      <a href="gas-bill.html">가스비</a>
+      <a href="electric-bill.html">전기요금</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container page-head">
+    <nav class="crumbs" aria-label="경로">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span>
+      <span>난방비·공과금</span><span aria-hidden="true">›</span>
+      <span aria-current="page">자취 공과금 정산기</span>
+    </nav>
+    <h1>원룸·자취 공과금 일할·N빵 정산기</h1>
+    <p class="lead">전기요금, 도시가스, 수도요금, 인터넷처럼 한 집에 함께 나오는 공과금을 입주·퇴거 일수에 맞춰 나눠 주는 계산기입니다. 중간 입주·퇴거가 있어도 거주일수 비례로 공평하게 나누고, 카톡에 그대로 붙여 넣을 정산 문구까지 만들어 드립니다.</p>
+    <div class="badges">
+      <span class="badge orange">🧾 일할 계산 · N빵</span>
+      <span class="badge">입주일·퇴거일 자동 반영</span>
+      <span class="badge">카톡 복붙용 텍스트 생성</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <section class="panel" aria-labelledby="p1-title">
+          <h2 class="panel-title" id="p1-title"><span class="num">1</span> 정산 기간과 방식</h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="startDate">정산 시작일</label>
+              <div class="input-wrap"><input id="startDate" type="date" value="2026-11-01"></div>
+            </div>
+            <div class="field">
+              <label for="endDate">정산 종료일</label>
+              <div class="input-wrap"><input id="endDate" type="date" value="2026-11-30"></div>
+            </div>
+          </div>
+          <span class="hint" id="periodHint" style="display:block;margin:-6px 0 14px;">시작일과 종료일을 모두 포함해 일수를 셉니다.</span>
+
+          <div class="field">
+            <span class="field-label">정산 방식</span>
+            <div class="seg wide" role="radiogroup" aria-label="정산 방식">
+              <label><input type="radio" name="splitMode" value="prorate" checked><span>거주일수 비례 (일할)</span></label>
+              <label><input type="radio" name="splitMode" value="equal"><span>N빵 (인원수대로 균등)</span></label>
+            </div>
+            <span class="hint" id="modeHint">개인의 부담 비율 = 내 거주일수 ÷ 전체 인원의 거주일수 합. 모두 같은 기간 거주하면 N빵과 결과가 같습니다.</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="p2-title">
+          <h2 class="panel-title" id="p2-title"><span class="num">2</span> 공과금 항목</h2>
+          <div id="items"></div>
+          <button type="button" class="btn sm" id="addItem">＋ 항목 추가</button>
+          <span class="hint" style="display:block;margin-top:8px;">고지서 금액을 그대로 넣으세요. TV 수신료·관리비처럼 함께 나오는 항목도 추가할 수 있습니다.</span>
+        </section>
+
+        <section class="panel" aria-labelledby="p3-title">
+          <h2 class="panel-title" id="p3-title"><span class="num">3</span> 함께 사는 사람</h2>
+          <div id="persons"></div>
+          <button type="button" class="btn sm" id="addPerson">＋ 인원 추가</button>
+          <span class="hint" style="display:block;margin-top:8px;">입주일·퇴거일은 정산 기간 안의 날짜를 넣으세요. 기간 밖 날짜는 자동으로 잘라 계산합니다(둘 다 포함).</span>
+          <div class="note">
+            <span aria-hidden="true">🔒</span>
+            <span>입력한 이름과 금액은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-col" aria-live="polite">
+        <div class="result-card">
+          <div class="result-label">정산할 공과금 합계</div>
+          <div class="result-value" id="resTotal">–<small>원</small></div>
+          <div class="result-sub" id="resSub">기간과 항목을 입력하세요.</div>
+          <div class="result-rows">
+            <div class="result-row"><span>정산 기간</span><b id="resDays">–</b></div>
+            <div class="result-row"><span>1일당 합계</span><b id="resPerDay">–</b></div>
+            <div class="result-row"><span>1인당 평균</span><b id="resAvg">–</b></div>
+            <div class="result-row hl"><span>가장 많이 / 적게</span><b id="resMinMax">–</b></div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <h3>사람별 정산 금액</h3>
+          <div id="settleList" class="settle-list"></div>
+          <div class="note" id="roundNote" hidden><span aria-hidden="true">ℹ️</span><span></span></div>
+        </div>
+
+        <div class="breakdown">
+          <h3>카톡에 붙여 넣을 정산 문구</h3>
+          <textarea id="kakaoText" class="copy-box" readonly aria-label="카톡 복붙용 정산 문구"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="copyBtn">📋 문구 복사</button>
+            <button type="button" class="btn" id="copyAmtBtn">💰 금액만 복사</button>
+          </div>
+          <span class="hint" style="display:block;margin-top:8px;">입금 계좌는 문구 마지막 줄에 직접 적어 넣으세요.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADSENSE_SLOT_RESULT -->
+  <div class="ad-slot" data-ad-slot="result"></div>
+
+  <article class="container prose">
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>공과금 일할 계산 공식과 N빵의 차이</h2>
+      <p>자취방·원룸·셰어하우스에서 공과금을 나누는 방법은 크게 두 가지입니다. <strong>N빵(균등 분할)</strong>은 이름 그대로 총액을 인원수로 똑같이 나누는 것이고, <strong>일할 계산(거주일수 비례)</strong>은 중간에 입주하거나 먼저 나간 사람의 날짜를 반영해 나누는 방식입니다.</p>
+      <pre class="formula">정산 기간 일수   = 종료일 − 시작일 + 1 (첫날·마지막 날 모두 포함)
+거주 일수        = 정산 기간과 [입주일 ~ 퇴거일]이 겹치는 날짜 수
+개인 부담 비율   = 내 거주일수 ÷ 전체 인원의 거주일수 합
+개인 부담액      = 총 공과금 × 개인 부담 비율
+1일당 합계       = 총 공과금 ÷ 정산 기간 일수</pre>
+      <p>예를 들어 11월 1일~11월 30일(30일) 정산에서 A와 B는 한 달 내내 살고, C가 11월 16일에 입주했다면 C의 거주일수는 16~30일로 <strong>15일</strong>입니다. 전체 거주일수 합은 30 + 30 + 15 = 75일이므로, 부담 비율은 A 30/75 = 40%, B 40%, C 20%가 됩니다. 공과금 합계가 12만 원이면 A·B는 각 48,000원, C는 24,000원입니다. 같은 조건을 N빵으로 나누면 세 사람이 각 40,000원씩 내게 되니, 중간 입주한 C에게는 일할이 훨씬 유리하고 먼저 살던 A·B에게는 N빵이 더 받는 셈입니다.</p>
+      <h3>항목마다 나누는 기준이 다를 수 있어요</h3>
+      <p>실제 정산에서는 항목별로 성격이 달라 한 가지 방식을 섞어 쓰는 경우가 많습니다. 계약서나 평소 약속이 있다면 그 기준이 우선이고, 없다면 아래처럼 나누는 것이 무난합니다.</p>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>항목</th><th>성격</th><th>권장 기준</th></tr></thead>
+          <tbody>
+            <tr><td><b>전기요금·도시가스</b></td><td>매일 쓰는 사용량 요금, 검침 기간 기준</td><td>거주일수 비례(일할) 또는 사용량 비례</td></tr>
+            <tr><td><b>수도요금</b></td><td>사용량이 적고 변동이 크지 않음</td><td>일할 또는 N빵 모두 무난</td></tr>
+            <tr><td><b>인터넷·TV 수신료</b></td><td>쓰든 안 쓰든 매달 같은 고정비</td><td>인원수대로 N빵</td></tr>
+            <tr><td><b>관리비 공용 부분</b></td><td>복도 청소·엘리베이터 등 공동 비용</td><td>세대 수·면적·인원 기준(건물 규정에 따름)</td></tr>
+            <tr><td><b>공용 생필품·배달비</b></td><td>함께 쓴 비용</td><td>N빵 또는 쓴 사람 기준</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>이 계산기는 입력한 항목 전체에 <strong>하나의 정산 방식</strong>을 적용합니다. 전기·가스는 일할, 인터넷은 N빵처럼 섞어 쓰고 싶다면 가장 큰 비중을 차지하는 항목을 기준으로 방식을 고르고, 결과를 조정하는 방법이 간단합니다. 예를 들어 전체를 일할로 계산한 뒤 인터넷 요금만 따로 떼어 인원수대로 나누면 됩니다.</p>
+      <h3>검침일과 정산 기간이 다를 때</h3>
+      <p>한국전력·도시가스 고지서의 사용 기간은 달력 월(1일~말일)과 다를 수 있습니다. 예를 들어 매달 5일에 검침하는 집의 11월 고지서는 11월 5일~12월 4일 사용분입니다. 이때는 <strong>고지서의 사용 기간을 그대로 정산 기간에 넣고</strong>, 각자의 입주일·퇴거일도 같은 날짜로 넣으면 됩니다. 이 계산기는 달력만 보고 일수를 세기 때문에 월을 넘어가는 기간(예: 11월 5일~12월 4일 → 30일)도 그대로 처리합니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>공과금 정산, 분쟁 없이 끝내는 팁</h2>
+      <div class="tip-grid">
+        <div class="tip"><span class="tip-n">1</span><h3>입·퇴거일 기준을 먼저 합의</h3><p>‘입주일 포함, 퇴거일 제외’처럼 방마다 관행이 다릅니다. 이 계산기는 둘 다 포함하므로, 다른 기준을 쓰기로 했다면 하루 차이를 미리 말해 두세요.</p></div>
+        <div class="tip"><span class="tip-n">2</span><h3>고지서 원본을 같이 공유</h3><p>금액을 말로만 전하지 말고 고지서 화면이나 PDF를 함께 보내세요. 사용 기간과 합계가 보이면 “왜 이 금액인지” 설명이 쉬워집니다.</p></div>
+        <div class="tip"><span class="tip-n">3</span><h3>공과금을 이름으로 납부하기</h3><p>가능하면 전기·가스·인터넷을 각자 이름으로 돌아가며 계약하거나, 낸 내역을 메모해 두세요. 계약자가 한 명에 몰리면 정산할 때 부담이 커집니다.</p></div>
+        <div class="tip"><span class="tip-n">4</span><h3>월초에 선정산·예치금 활용</h3><p>매달 고지서를 받은 뒤 나누면 늦어지기 쉬우니, 전월 사용분을 다음 달 초에 정산하는 루틴을 정하거나 일정 금액을 예치금으로 모아 두세요.</p></div>
+        <div class="tip"><span class="tip-n">5</span><h3>사진·메모로 기록 남기기</h3><p>입주일·퇴거일 계량기 지침 사진을 찍어 두면 중간 정산 때 검침 차이를 근거로 삼기 좋습니다. 카톡 정산 문구를 대화방에 남겨 두는 것도 기록이 됩니다.</p></div>
+        <div class="tip"><span class="tip-n">6</span><h3>반올림 차액은 투명하게</h3><p>1원~수십 원 차이는 계산기가 첫 번째 사람에게 자동 조정합니다. 결과 안내 문구에 누구에게 차액이 붙었는지 적혀 있으니 함께 공유하세요.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>입주일과 퇴거일도 거주 일수에 포함되나요?</summary>
+          <div class="faq-a">이 계산기는 입주일과 퇴거일을 모두 거주 일수에 포함합니다(예: 11월 1일 입주~11월 30일 퇴거 = 30일). 실제 정산에서는 ‘입주일은 포함, 퇴거일은 제외’처럼 방마다 관행이 다를 수 있으니, 정산 전에 룸메이트와 기준을 한 번 맞춰 두는 것이 좋습니다.</div>
+        </details>
+        <details class="faq">
+          <summary>N빵(균등 분할)과 일할 계산(거주일수 비례) 중 뭐가 공평한가요?</summary>
+          <div class="faq-a">모두가 같은 기간 내내 거주했다면 둘의 결과는 같습니다. 중간에 입주하거나 먼저 나가는 사람이 있으면 전기·가스·수도처럼 매일 쓰는 요금은 거주일수 비례(일할)가 더 공평하고, 인터넷·TV 수신료처럼 인원과 무관하게 고정인 요금은 N빵이 자연스럽습니다. 이 계산기는 항목별로 나누지 않고 전체 합계에 한 가지 방식을 적용하므로, 고정비가 큰 경우에는 N빵 쪽이 무난합니다.</div>
+        </details>
+        <details class="faq">
+          <summary>검침일이 월초·월말과 다르면 어떻게 하나요?</summary>
+          <div class="faq-a">고지서에 적힌 ‘사용 기간’을 이 계산기의 정산 기간에 그대로 넣으면 됩니다. 예를 들어 11월 5일~12월 4일 사용분 고지서라면 정산 기간을 그렇게 잡고, 각자의 입주일·퇴거일도 같은 달력 기준으로 넣으세요. 이 계산기는 날짜만 보고 일수를 세므로 검침일이 며칠이든 동일하게 계산됩니다.</div>
+        </details>
+        <details class="faq">
+          <summary>한 명이 중간에 나가고 새 사람이 들어왔는데 어떻게 입력하나요?</summary>
+          <div class="faq-a">나간 사람과 새로 들어온 사람을 각각 한 줄씩 추가하고, 각자의 입주일·퇴거일을 넣으면 됩니다. 거주일수 비례 모드에서는 ‘개인 거주일수 ÷ 전체 인원의 거주일수 합’으로 자동 배분되므로, 중간에 교대가 일어나도 겹치지 않게 나눠집니다.</div>
+        </details>
+        <details class="faq">
+          <summary>나눈 금액에 1원 단위 차이가 생기면 어떻게 처리하나요?</summary>
+          <div class="faq-a">이 계산기는 각자 부담액을 원 단위로 반올림한 뒤 생긴 차액을 첫 번째 사람의 금액에 더하거나 빼서 합계가 총액과 정확히 일치하도록 맞춥니다. 결과 아래 안내에 어느 사람에게 차액이 조정됐는지 표시됩니다.</div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>연관 계산기</h2>
+      <div class="related">
+        <a class="rel-card" href="electric-bill.html"><span class="rel-ico" aria-hidden="true">⚡</span><span><b>전기요금 누진제 계산기</b><span>고지서 전기요금이 맞는지 확인</span></span></a>
+        <a class="rel-card" href="gas-bill.html"><span class="rel-ico" aria-hidden="true">🔥</span><span><b>도시가스 요금 계산기</b><span>겨울 가스비가 맞게 나왔는지 점검</span></span></a>
+        <a class="rel-card" href="heating-compare.html"><span class="rel-ico" aria-hidden="true">🌡️</span><span><b>난방 방식별 요금 비교기</b><span>자취방 난방, 뭐가 더 쌀까?</span></span></a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="fbrand"><img src="favicon.svg" alt="">생활·돈 계산기</div>
+        <p>도시가스·전기요금부터 급여 실수령액·퇴직금·세금까지 — 한국 생활 제도를 기준으로 만든 무료 계산기 모음입니다.</p>
+        <p class="disclaimer">이 사이트의 계산 결과는 공개된 요금표·세법·보험료율을 바탕으로 한 참고용 추정치입니다. 실제 청구 금액과 급여·세금은 한전·도시가스사 고지서, 회사 급여명세서, 국세청·공단 고지가 기준이며, 요금·요율·세법은 변경될 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>난방비·공과금 1탄</h4>
+        <ul>
+          <li><a href="gas-bill.html">도시가스 요금 계산기</a></li>
+          <li><a href="boiler-roi.html">보일러 교체 손익 계산기</a></li>
+          <li><a href="electric-bill.html">전기요금 누진제 계산기</a></li>
+          <li><a href="heating-compare.html">난방 방식별 요금 비교기</a></li>
+          <li><a href="utility-split.html">자취 공과금 정산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>급여·세금 2탄</h4>
+        <ul>
+          <li><a href="salary-net.html">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="severance-pay.html">퇴직금 계산기</a></li>
+          <li><a href="weekly-allowance.html">주휴수당·알바 급여 계산기</a></li>
+          <li><a href="freelancer-tax.html">프리랜서 3.3% 세금 계산기</a></li>
+          <li><a href="vat-calc.html">부가가치세·공급가액 역산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="terms.html">이용약관·면책조항</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2026</span> 생활·돈 계산기 · 모든 계산은 이용자 브라우저에서만 실행되며 입력값을 서버로 전송하지 않습니다.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var startEl = $('startDate'), endEl = $('endDate');
+  var itemsWrap = $('items'), personsWrap = $('persons');
+  var prevStart = startEl.value, prevEnd = endEl.value;
+  var MAX_PERSONS = 8, MAX_ITEMS = 10;
+
+  function splitMode() { var r = document.querySelector('input[name="splitMode"]:checked'); return r ? r.value : 'prorate'; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function parseDate(str) {
+    if (!str) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if (!m) return null;
+    var t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    return isFinite(t) ? t : null;
+  }
+  function daysBetween(a, b) { return Math.round((b - a) / 86400000) + 1; }
+  function fmtDate(str) {
+    var p = (str || '').split('-');
+    if (p.length !== 3) return str || '';
+    return (+p[1]) + '월 ' + (+p[2]) + '일';
+  }
+  function fmtDateFull(str) {
+    var p = (str || '').split('-');
+    if (p.length !== 3) return str || '';
+    return p[0] + '. ' + (+p[1]) + '. ' + (+p[2]) + '.';
+  }
+
+  function addItemRow(name, amount) {
+    if (itemsWrap.children.length >= MAX_ITEMS) { showToast('항목은 ' + MAX_ITEMS + '개까지 추가할 수 있어요'); return; }
+    var div = document.createElement('div');
+    div.className = 'dyn-row item-row';
+    div.setAttribute('data-item', '');
+    div.innerHTML =
+      '<div class="field"><label>항목</label><div class="input-wrap"><input type="text" class="i-name" maxlength="16" value="' + esc(name) + '" aria-label="항목 이름"></div></div>' +
+      '<div class="field"><label>금액</label><div class="input-wrap has-suffix"><input type="number" class="i-amt" inputmode="numeric" min="0" step="100" value="' + (amount || 0) + '" aria-label="금액"><span class="suffix">원</span></div></div>' +
+      '<button type="button" class="row-del" aria-label="항목 삭제">✕</button>';
+    itemsWrap.appendChild(div);
+    render();
+  }
+  function addPersonRow(name, inD, outD) {
+    if (personsWrap.children.length >= MAX_PERSONS) { showToast('인원은 ' + MAX_PERSONS + '명까지 추가할 수 있어요'); return; }
+    var div = document.createElement('div');
+    div.className = 'dyn-row person-row';
+    div.setAttribute('data-person', '');
+    div.innerHTML =
+      '<div class="field"><label>이름</label><div class="input-wrap"><input type="text" class="p-name" maxlength="12" value="' + esc(name) + '" aria-label="이름"></div></div>' +
+      '<div class="field"><label>입주일</label><div class="input-wrap"><input type="date" class="p-in" value="' + (inD || startEl.value) + '" aria-label="입주일"></div></div>' +
+      '<div class="field"><label>퇴거일</label><div class="input-wrap"><input type="date" class="p-out" value="' + (outD || endEl.value) + '" aria-label="퇴거일"></div></div>' +
+      '<button type="button" class="row-del" aria-label="인원 삭제">✕</button>';
+    personsWrap.appendChild(div);
+    render();
+  }
+
+  function readItems() {
+    return Array.prototype.map.call(itemsWrap.querySelectorAll('[data-item]'), function (row) {
+      var name = row.querySelector('.i-name').value.trim() || '항목';
+      var amt = parseFloat(row.querySelector('.i-amt').value);
+      return {name:name, amount:isFinite(amt) ? Math.max(0, Math.round(amt)) : 0};
+    });
+  }
+  function readPersons() {
+    var pStart = parseDate(startEl.value), pEnd = parseDate(endEl.value);
+    return Array.prototype.map.call(personsWrap.querySelectorAll('[data-person]'), function (row) {
+      var name = row.querySelector('.p-name').value.trim() || '이름 없음';
+      var inD = parseDate(row.querySelector('.p-in').value) || pStart;
+      var outD = parseDate(row.querySelector('.p-out').value) || pEnd;
+      var days = 0;
+      if (pStart !== null && pEnd !== null && inD !== null && outD !== null) {
+        if (outD >= inD) {
+          var s = Math.max(pStart, inD), e = Math.min(pEnd, outD);
+          if (e >= s) days = daysBetween(s, e);
+        }
+      }
+      return {name:name, inD:inD, outD:outD, days:days};
+    });
+  }
+
+  function render() {
+    var pStart = parseDate(startEl.value), pEnd = parseDate(endEl.value);
+    var items = readItems(), persons = readPersons();
+    var total = items.reduce(function (s, it) { return s + it.amount; }, 0);
+    var validPeriod = pStart !== null && pEnd !== null && pEnd >= pStart;
+    var periodDays = validPeriod ? daysBetween(pStart, pEnd) : 0;
+
+    if (!validPeriod) {
+      $('periodHint').textContent = '⚠️ 종료일이 시작일보다 빠릅니다. 날짜를 다시 확인해 주세요.';
+      $('periodHint').style.color = '#b42318';
+    } else {
+      $('periodHint').textContent = '시작일과 종료일을 모두 포함해 ' + periodDays + '일입니다.';
+      $('periodHint').style.color = '';
+    }
+    $('modeHint').textContent = splitMode() === 'equal'
+      ? 'N빵 모드: 거주 일수와 관계없이 모든 인원이 총액을 똑같이 나눕니다.'
+      : '개인의 부담 비율 = 내 거주일수 ÷ 전체 인원의 거주일수 합. 모두 같은 기간 거주하면 N빵과 결과가 같습니다.';
+
+    var mode = splitMode();
+    var n = persons.length;
+    var sumDays = persons.reduce(function (s, p) { return s + p.days; }, 0);
+    persons.forEach(function (p, i) {
+      if (mode === 'equal') p.ratio = n > 0 ? 1 / n : 0;
+      else p.ratio = sumDays > 0 ? p.days / sumDays : (n > 0 ? 1 / n : 0);
+    });
+
+    // 항목별로 사람 몫 계산 (원 단위 반올림, 차액은 첫 번째 사람에게 조정)
+    persons.forEach(function (p) { p.items = []; p.total = 0; });
+    items.forEach(function (it) {
+      var assigned = 0;
+      var shares = persons.map(function (p) {
+        var v = Math.round(it.amount * p.ratio);
+        assigned += v;
+        return v;
+      });
+      var diff = it.amount - assigned;
+      if (persons.length > 0) shares[0] += diff;
+      persons.forEach(function (p, i) {
+        p.items.push({name:it.name, amount:shares[i]});
+        p.total += shares[i];
+      });
+    });
+
+    // 반올림 조정 메모
+    var idealFirst = items.reduce(function (s, it) { return s + Math.round(it.amount * (persons[0] ? persons[0].ratio : 0)); }, 0);
+    var diffNote = persons.length ? (persons[0].total - idealFirst) : 0;
+
+    $('resTotal').innerHTML = fmtInt(total) + '<small>원</small>';
+    $('resDays').textContent = validPeriod ? periodDays + '일' : '–';
+    $('resPerDay').textContent = periodDays > 0 ? fmtWon(total / periodDays) : '–';
+    $('resAvg').textContent = n > 0 ? fmtWon(total / n) : '–';
+    var maxP = null, minP = null;
+    persons.forEach(function (p) { if (!maxP || p.total > maxP.total) maxP = p; if (!minP || p.total < minP.total) minP = p; });
+    $('resMinMax').textContent = (maxP && minP) ? (fmtInt(maxP.total) + ' / ' + fmtInt(minP.total) + '원') : '–';
+    $('resSub').textContent = validPeriod ? (fmtDateFull(startEl.value) + ' ~ ' + fmtDateFull(endEl.value) + ' · ' + n + '명 · ' + (mode === 'equal' ? 'N빵' : '거주일수 비례')) : '기간을 확인해 주세요.';
+
+    // 사람별 카드
+    var listHtml = '';
+    persons.forEach(function (p, i) {
+      var pct = (p.ratio * 100);
+      var daysTxt = validPeriod ? (p.days + '일 거주 · 비율 ' + pct.toFixed(1) + '%') : '기간 오류';
+      if (p.days === 0 && mode === 'prorate') daysTxt = '정산 기간 내 거주일수 없음 (0%)';
+      var breakTxt = p.items.filter(function (x) { return x.amount > 0; }).map(function (x) { return esc(x.name) + ' ' + fmtInt(x.amount) + '원'; }).join(' · ') || '부담 항목 없음';
+      listHtml += '<div class="settle-item' + (i === 0 ? ' owner' : '') + '">' +
+        '<div class="settle-top"><div><div class="settle-name">' + esc(p.name || ('사람 ' + (i + 1))) + '<small>' + daysTxt + '</small></div>' +
+        '<div class="settle-meta">' + (validPeriod && p.inD !== null && p.outD !== null ? fmtDate(new Date(p.inD).toISOString().slice(0, 10)) + ' ~ ' + fmtDate(new Date(p.outD).toISOString().slice(0, 10)) : '') + '</div></div>' +
+        '<div class="settle-amt">' + fmtInt(p.total) + '원</div></div>' +
+        '<div class="settle-break">' + breakTxt + '</div></div>';
+    });
+    $('settleList').innerHTML = listHtml || '<p style="font-size:13.5px;color:var(--muted);">인원을 추가해 주세요.</p>';
+
+    if (diffNote !== 0 && persons.length > 0) {
+      $('roundNote').hidden = false;
+      $('roundNote').querySelector('span:last-child').textContent = '원 단위 반올림 차액 ' + (diffNote > 0 ? '+' : '−') + fmtInt(Math.abs(diffNote)) + '원은 첫 번째 사람(' + (persons[0].name || '이름 없음') + ') 금액에 조정했어요. 합계는 정확히 ' + fmtWon(total) + '입니다.';
+    } else {
+      $('roundNote').hidden = true;
+    }
+
+    // 카톡 문구
+    var lines = [];
+    lines.push('[' + fmtDate(startEl.value) + ' ~ ' + fmtDate(endEl.value) + ' 공과금 정산]');
+    if (validPeriod) lines.push('정산 기간: ' + periodDays + '일 · ' + n + '명 · ' + (mode === 'equal' ? 'N빵' : '거주일수 비례'));
+    lines.push('항목: ' + items.filter(function (it) { return it.amount > 0; }).map(function (it) { return it.name + ' ' + fmtInt(it.amount) + '원'; }).join(' / '));
+    lines.push('합계: ' + fmtInt(total) + '원');
+    lines.push('');
+    persons.forEach(function (p) {
+      var ratioTxt = (p.ratio * 100).toFixed(1);
+      lines.push('· ' + (p.name || '이름 없음') + ': ' + (mode === 'equal' ? (n) + '등분' : p.days + '일 거주(' + ratioTxt + '%)') + ' → ' + fmtInt(p.total) + '원');
+    });
+    lines.push('');
+    lines.push('입금 계좌: (여기에 계좌 입력)');
+    $('kakaoText').value = lines.join('\n');
+  }
+
+  // 이벤트
+  itemsWrap.addEventListener('input', render);
+  personsWrap.addEventListener('input', render);
+  itemsWrap.addEventListener('click', function (e) {
+    if (e.target.classList.contains('row-del')) {
+      if (itemsWrap.children.length <= 1) { showToast('항목은 최소 1개 필요해요'); return; }
+      e.target.closest('[data-item]').remove(); render();
+    }
+  });
+  personsWrap.addEventListener('click', function (e) {
+    if (e.target.classList.contains('row-del')) {
+      if (personsWrap.children.length <= 1) { showToast('인원은 최소 1명 필요해요'); return; }
+      e.target.closest('[data-person]').remove(); render();
+    }
+  });
+  $('addItem').addEventListener('click', function () { addItemRow('기타', 0); });
+  $('addPerson').addEventListener('click', function () {
+    var idx = personsWrap.children.length + 1;
+    addPersonRow('룸메이트 ' + idx, startEl.value, endEl.value);
+  });
+  document.querySelectorAll('input[name="splitMode"]').forEach(function (r) { r.addEventListener('change', render); });
+
+  function onPeriodChange() {
+    var ns = startEl.value, ne = endEl.value;
+    Array.prototype.forEach.call(personsWrap.querySelectorAll('[data-person]'), function (row) {
+      var inEl = row.querySelector('.p-in'), outEl = row.querySelector('.p-out');
+      if (!inEl.value || inEl.value === prevStart) inEl.value = ns;
+      if (!outEl.value || outEl.value === prevEnd) outEl.value = ne;
+    });
+    prevStart = ns; prevEnd = ne;
+    render();
+  }
+  startEl.addEventListener('change', onPeriodChange);
+  endEl.addEventListener('change', onPeriodChange);
+
+  $('copyBtn').addEventListener('click', function () { copyText($('kakaoText').value, '정산 문구를 복사했어요'); });
+  $('copyAmtBtn').addEventListener('click', function () {
+    var t = $('kakaoText').value.split('\n').filter(function (l) { return l.indexOf('· ') === 0; }).join('\n');
+    copyText(t || $('kakaoText').value, '금액 부분을 복사했어요');
+  });
+
+  // 초기값
+  addItemRow('전기요금', 45000);
+  addItemRow('도시가스', 35000);
+  addItemRow('수도요금', 12000);
+  addItemRow('인터넷', 22000);
+  addPersonRow('나', '2026-11-01', '2026-11-30');
+  addPersonRow('룸메', '2026-11-01', '2026-11-30');
+  render();
+})();
+</script>
+</body>
+</html>

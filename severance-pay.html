@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>퇴직금 계산기 (2026년 기준) — 평균임금·퇴직소득세 자동 계산 | 생활·돈 계산기</title>
+<meta name="description" content="입사일·퇴사일과 퇴직 전 3개월 급여·상여금·연차수당을 넣으면 1일 평균임금과 법정 퇴직금, 2023년 이후 퇴직 기준 퇴직소득세·지방소득세, 세후 실수령 퇴직금을 계산합니다.">
+<meta name="keywords" content="퇴직금 계산기, 평균임금 계산, 퇴직소득세 계산기, 퇴직금 세후 실수령액, 상여금 연차수당 퇴직금, 2026 퇴직금">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arc-kang.github.io/calc-hub/severance-pay.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·돈 계산기">
+<meta property="og:title" content="퇴직금 계산기 — 평균임금·퇴직소득세 자동 계산">
+<meta property="og:description" content="입사일·퇴사일과 3개월 급여·상여금·연차수당으로 법정 퇴직금과 예상 퇴직소득세·세후 실수령액을 계산합니다.">
+<meta property="og:url" content="https://arc-kang.github.io/calc-hub/severance-pay.html">
+<meta property="og:image" content="https://arc-kang.github.io/calc-hub/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1c36">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE_HEAD -->
+<!-- Google AdSense: 사이트 승인 후 위 ADSENSE_HEAD 자리에 애드센스 스크립트를 넣고, 각 ADSENSE_SLOT_RESULT 위치에 광고 단위를 배치하세요. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "퇴직금 계산기",
+      "url": "https://arc-kang.github.io/calc-hub/severance-pay.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "입사일·퇴사일과 퇴직 전 3개월 임금·상여금·연차수당으로 1일 평균임금, 법정 퇴직금, 예상 퇴직소득세·지방소득세를 계산하는 무료 도구"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://arc-kang.github.io/calc-hub/"},
+        {"@type": "ListItem", "position": 2, "name": "급여·세금", "item": "https://arc-kang.github.io/calc-hub/index.html#pay"},
+        {"@type": "ListItem", "position": 3, "name": "퇴직금 계산기", "item": "https://arc-kang.github.io/calc-hub/severance-pay.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "퇴사일과 마지막 근무일 중 어느 날을 입력하나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 마지막으로 근무한 날을 ‘퇴사일’ 칸에 넣도록 되어 있고, 퇴직일은 그다음 날로 봅니다. 고용노동부 퇴직금 계산기도 퇴직일자를 마지막으로 근무한 날의 1일 후 날짜로 적도록 안내합니다. 예를 들어 2026년 12월 18일까지 근무했다면 퇴직일은 12월 19일이고, 재직일수는 입사일부터 12월 18일까지 양 끝을 포함해 셉니다."}},
+        {"@type": "Question", "name": "3개월 급여에 상여금과 연차수당은 어떻게 반영되나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직 전 3개월간 지급된 임금 총액에 퇴직 전 1년간 지급 사유가 발생한 상여금 총액의 3/12(3개월분)와 이미 지급 사유가 발생한 미사용 연차수당의 3/12을 더한 뒤 3개월 총일수(89~92일)로 나눠 1일 평균임금을 구합니다. 퇴직하면서 처음 발생하는 연차수당은 평균임금에 넣지 않습니다."}},
+        {"@type": "Question", "name": "평균임금보다 통상임금이 크면 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "근로기준법 제2조에 따라 1일 평균임금이 그 근로자의 1일 통상임금보다 적으면 통상임금을 평균임금으로 봅니다. 이 계산기의 ‘1일 통상임금(선택)’ 칸에 값을 넣으면 평균임금과 비교해 큰 금액으로 퇴직금을 계산합니다. 통상임금은 기본급과 고정수당 등을 월 소정근로시간(주 40시간 기준 209시간)으로 나눈 뒤 8시간을 곱해 구하는 경우가 많습니다."}},
+        {"@type": "Question", "name": "퇴직금에 붙는 퇴직소득세는 얼마나 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "2023년 1월 1일 이후 퇴직분은 퇴직소득금액에서 근속연수공제를 빼고, 12를 곱해 근속연수로 나눈 환산급여에서 환산급여공제를 뺀 과세표준에 기본세율(6~45%)을 적용한 뒤 다시 12로 나누고 근속연수를 곱해 퇴직소득세를 구합니다. 지방소득세는 퇴직소득세의 10%이고, 소득세가 1,000원 미만이면 징수하지 않습니다. 퇴직금을 IRP 계좌로 받으면 퇴직소득세 원천징수가 이연됩니다."}},
+        {"@type": "Question", "name": "1년 미만 근무했거나 주 15시간 미만으로 일하면 퇴직금을 받을 수 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 근로자퇴직급여 보장법상 계속근로기간이 1년 이상이고 4주를 평균으로 주 소정근로시간이 15시간 이상인 근로자에게 법정 퇴직금이 발생합니다. 1년은 달력상 입사일의 1주년을 기준으로 판단하므로 365일을 채웠어도 1주년 전이면 대상이 아닐 수 있습니다. 다만 회사 취업규칙이나 근로계약에서 더 유리하게 정했다면 그 기준에 따릅니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="생활·돈 계산기 홈">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>생활·돈 계산기<small>2026~2027년 기준</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="index.html#pay" aria-current="page">급여·세금</a>
+      <a href="gas-bill.html">가스비</a>
+      <a href="electric-bill.html">전기요금</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container page-head">
+    <nav class="crumbs" aria-label="경로">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span>
+      <a href="index.html#pay">급여·세금</a><span aria-hidden="true">›</span>
+      <span aria-current="page">퇴직금 계산기</span>
+    </nav>
+    <h1>퇴직금 계산기</h1>
+    <p class="lead">입사일과 마지막 근무일, 퇴직 전 3개월 급여·상여금·연차수당을 넣으면 근로기준법 기준 1일 평균임금과 법정 퇴직금을 계산합니다. 2023년 이후 퇴직분 기준 예상 퇴직소득세와 지방소득세, 세후 실수령 퇴직금까지 한 번에 확인하세요.</p>
+    <div class="badges">
+      <span class="badge orange">🧾 근로기준법·근로자퇴직급여 보장법 기준</span>
+      <span class="badge">평균임금 × 30일 × 재직일수 ÷ 365</span>
+      <span class="badge">2023년 이후 퇴직 퇴직소득세 공제표</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <section class="panel" aria-labelledby="p1-title">
+          <h2 class="panel-title" id="p1-title"><span class="num">1</span> 근무 기간 입력</h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="joinDate">입사일</label>
+              <div class="input-wrap"><input id="joinDate" type="date" value="2021-01-01"></div>
+              <span class="hint">최초 입사일(중간정산 후면 마지막 정산일 다음 날)</span>
+            </div>
+            <div class="field">
+              <label for="lastDate">퇴사일 (마지막 근무일)</label>
+              <div class="input-wrap"><input id="lastDate" type="date" value="2026-12-18"></div>
+              <span class="hint">마지막으로 근무한 날. 퇴직일은 그다음 날로 계산합니다.</span>
+            </div>
+          </div>
+          <label class="check" style="margin-bottom:14px;">
+            <input type="checkbox" id="weekly15" checked>
+            <span>4주 평균 주 소정근로시간 15시간 이상 근무 (초단시간이면 체크 해제)</span>
+          </label>
+        </section>
+
+        <section class="panel" aria-labelledby="p2-title">
+          <h2 class="panel-title" id="p2-title"><span class="num">2</span> 퇴직 전 임금 입력</h2>
+          <div class="field">
+            <label for="threeMonthPay">퇴직 전 3개월 급여 총액 (세전)</label>
+            <div class="input-wrap has-suffix">
+              <input id="threeMonthPay" type="number" inputmode="numeric" min="0" step="10000" value="9000000">
+              <span class="suffix">원</span>
+            </div>
+            <span class="hint">기본급·수당을 합한 3개월분 임금. 상여금과 연차수당은 아래에 따로 넣으세요.</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="annualBonus">최근 1년간 상여금 총액</label>
+              <div class="input-wrap has-suffix">
+                <input id="annualBonus" type="number" inputmode="numeric" min="0" step="10000" value="0">
+                <span class="suffix">원</span>
+              </div>
+              <span class="hint">퇴직 전 1년간 지급 사유가 발생한 상여금. 3/12만 가산합니다.</span>
+            </div>
+            <div class="field">
+              <label for="leavePay">미사용 연차수당</label>
+              <div class="input-wrap has-suffix">
+                <input id="leavePay" type="number" inputmode="numeric" min="0" step="10000" value="0">
+                <span class="suffix">원</span>
+              </div>
+              <span class="hint">이미 지급 사유가 발생한 연차수당. 3/12만 가산합니다.</span>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="dailyOrdinary">1일 통상임금 (선택)</label>
+              <div class="input-wrap has-suffix">
+                <input id="dailyOrdinary" type="number" inputmode="numeric" min="0" step="100" placeholder="비우면 평균임금만">
+                <span class="suffix">원</span>
+              </div>
+              <span class="hint">평균임금보다 크면 통상임금으로 계산합니다.</span>
+            </div>
+            <div class="field">
+              <label for="periodDays">3개월 총일수 (자동)</label>
+              <div class="input-wrap has-suffix">
+                <input id="periodDays" type="number" inputmode="numeric" min="1" max="120" step="1" value="91">
+                <span class="suffix">일</span>
+              </div>
+              <span class="hint">퇴사일 기준 직전 3개월 달력 일수. 직접 수정할 수 있습니다.</span>
+            </div>
+          </div>
+          <div class="note">
+            <span aria-hidden="true">🔒</span>
+            <span>입력한 날짜와 급여는 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-col" aria-live="polite">
+        <div class="result-card">
+          <div class="result-label">예상 퇴직금 (세전)</div>
+          <div class="result-value" id="resSeverance">–<small>원</small></div>
+          <div class="result-sub" id="resSub">조건을 입력하세요.</div>
+          <div class="result-rows">
+            <div class="result-row"><span>1일 평균임금</span><b id="resAvg">–</b></div>
+            <div class="result-row"><span>재직일수</span><b id="resDays">–</b></div>
+            <div class="result-row"><span>예상 퇴직소득세</span><b id="resTax">–</b></div>
+            <div class="result-row"><span>지방소득세</span><b id="resLocal">–</b></div>
+            <div class="result-row hl"><span>세후 실수령 퇴직금</span><b id="resAfter">–</b></div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <h3>1일 평균임금 · 퇴직금 계산</h3>
+          <table class="btable">
+            <caption style="position:absolute;left:-9999px;">퇴직금 계산 내역</caption>
+            <tbody>
+              <tr><td>퇴직 전 3개월 급여</td><td id="bdPay">–</td></tr>
+              <tr><td>상여금 가산<span class="sub" id="bdBonusSub">1년 상여금 × 3/12</span></td><td id="bdBonus">–</td></tr>
+              <tr><td>연차수당 가산<span class="sub" id="bdLeaveSub">연차수당 × 3/12</span></td><td id="bdLeave">–</td></tr>
+              <tr><td><b>3개월 임금 총액</b></td><td id="bdTotal">–</td></tr>
+              <tr><td>3개월 총일수<span class="sub" id="bdPeriodSub">–</span></td><td id="bdPeriod">–</td></tr>
+              <tr><td><b>1일 평균임금</b><span class="sub" id="bdAvgSub">–</span></td><td id="bdAvg">–</td></tr>
+              <tr><td>재직일수<span class="sub" id="bdDaysSub">–</span></td><td id="bdDays">–</td></tr>
+              <tr class="total"><td>예상 퇴직금 (세전)</td><td id="bdSev">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="breakdown">
+          <h3>예상 퇴직소득세 (2023년 이후 퇴직 기준)</h3>
+          <table class="btable">
+            <tbody>
+              <tr><td>퇴직급여</td><td id="txSev">–</td></tr>
+              <tr><td>근속연수공제<span class="sub" id="txDedSub">–</span></td><td id="txDed">–</td></tr>
+              <tr><td>환산급여<span class="sub">(퇴직급여 − 공제) × 12 ÷ 근속연수</span></td><td id="txConv">–</td></tr>
+              <tr><td>환산급여공제</td><td id="txConvDed">–</td></tr>
+              <tr><td><b>퇴직소득 과세표준</b></td><td id="txBase">–</td></tr>
+              <tr><td>환산산출세액<span class="sub" id="txRateSub">기본세율</span></td><td id="txCalc">–</td></tr>
+              <tr><td>퇴직소득세<span class="sub">환산산출세액 ÷ 12 × 근속연수, 10원 미만 버림</span></td><td id="txTax">–</td></tr>
+              <tr><td>지방소득세<span class="sub">퇴직소득세의 10%</span></td><td id="txLocal">–</td></tr>
+              <tr class="total"><td>세후 실수령 퇴직금</td><td id="txAfter">–</td></tr>
+            </tbody>
+          </table>
+          <div class="note" id="taxNote"><span aria-hidden="true">💡</span><span>–</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADSENSE_SLOT_RESULT -->
+  <div class="ad-slot" data-ad-slot="result"></div>
+
+  <article class="container prose">
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>퇴직금 계산 공식 — 평균임금과 통상임금의 차이</h2>
+      <p>법정 퇴직금은 <strong>“1일 평균임금 × 30일 × (재직일수 ÷ 365)”</strong>로 계산합니다. 여기서 평균임금은 퇴직 전 3개월 동안 지급된 임금 총액을 그 3개월의 달력 일수(89~92일)로 나눈 금액입니다. 근무일수가 아니라 달력 일수로 나눈다는 점이 중요합니다.</p>
+      <pre class="formula">1일 평균임금 = (퇴직 전 3개월 임금 총액 + 연간 상여금 × 3/12 + 연차수당 × 3/12) ÷ 3개월 총일수(89~92일)
+퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)
+* 1일 통상임금 > 1일 평균임금이면 1일 통상임금을 기준으로 계산
+* 퇴직일 = 마지막 근무일 다음 날, 재직일수 = 입사일 ~ 마지막 근무일(양 끝 포함)</pre>
+      <p>예를 들어 월급이 일정한 직원이 12월 18일까지 근무했다면 평균임금 산정기간은 9월 19일부터 12월 18일까지 91일입니다. 이 기간에 받은 3개월 급여 900만 원을 91일로 나누면 1일 평균임금은 98,901.10원입니다. 여기에 상여금이 있으면 연간 상여금의 3/12을, 지급 사유가 이미 발생한 연차수당이 있으면 그 3/12을 더합니다.</p>
+      <p><strong>통상임금</strong>은 실제 근무실적과 관계없이 정기적·일률적으로 지급하기로 정한 임금(기본급, 고정수당 등)을 소정근로시간으로 나눈 금액이고, <strong>평균임금</strong>은 지나간 3개월에 실제로 받은 임금을 기준으로 계산합니다. 근로기준법 제2조는 1일 평균임금이 1일 통상임금보다 적으면 통상임금을 평균임금으로 보도록 정하고 있습니다. 그래서 기본급 비중이 높고 3개월 사이 상여금이 적은 달에는 통상임금이 더 클 수 있습니다.</p>
+
+      <h3>계산 예시 — 2021년 1월 1일 입사, 2026년 12월 18일까지 근무 (3개월 급여 900만 원)</h3>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>단계</th><th>계산</th><th class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td>① 재직일수</td><td>2021-01-01 ~ 2026-12-18 (양 끝 포함)</td><td class="num">2,178일</td></tr>
+            <tr><td>② 평균임금 기간</td><td>2026-09-19 ~ 2026-12-18</td><td class="num">91일</td></tr>
+            <tr><td>③ 1일 평균임금</td><td>9,000,000 ÷ 91일</td><td class="num">98,901.10원</td></tr>
+            <tr><td>④ 세전 퇴직금</td><td>98,901.10 × 30일 × 2,178 ÷ 365</td><td class="num">17,704,652원</td></tr>
+            <tr><td>⑤ 근속연수</td><td>2,178일 ÷ 365 = 5.97 → 1년 미만 올림</td><td class="num">6년</td></tr>
+            <tr><td>⑥ 근속연수공제</td><td>500만 원 + 200만 원 × (6년 − 5년)</td><td class="num">7,000,000원</td></tr>
+            <tr><td>⑦ 환산급여·공제</td><td>(17,704,652 − 7,000,000) × 12 ÷ 6 = 21,409,304 → 공제 16,045,582</td><td class="num">과세표준 5,363,722원</td></tr>
+            <tr><td>⑧ 퇴직소득세</td><td>환산산출세액 321,823 ÷ 12 × 6 → 10원 미만 버림</td><td class="num">160,910원</td></tr>
+            <tr><td>⑨ 지방소득세</td><td>160,910 × 10%</td><td class="num">16,090원</td></tr>
+            <tr><td><b>⑩ 세후 퇴직금</b></td><td>17,704,652 − 160,910 − 16,090</td><td class="num"><b>17,527,652원</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>같은 기간에 연간 상여금 240만 원이 있었다면 240만 원 × 3/12 = 60만 원이 더해져 1일 평균임금이 105,494.51원으로 올라가고, 퇴직금도 약 121만 원 늘어납니다. 반대로 3개월 사이에 육아휴직·업무상 부상 요양 등 평균임금 산정에서 빼는 기간이 있다면 그 기간의 일수와 임금을 빼고 계산해야 합니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>퇴직금 지급 요건과 지급 기한</h2>
+      <p>근로자퇴직급여 보장법에 따라 사용자는 <strong>계속근로기간 1년 이상</strong>, <strong>4주를 평균으로 주 소정근로시간 15시간 이상</strong>인 근로자가 퇴직하면 14일 이내에 퇴직금을 지급해야 합니다. 당사자 합의로 기한을 연장할 수 있고, 14일을 넘기면 지연이자(연 20%)를 더해 지급해야 합니다. 5인 미만 사업장에도 퇴직금 제도는 적용됩니다.</p>
+      <ul>
+        <li><strong>1년 판정:</strong> 365일 고정이 아니라 입사일의 달력상 1주년을 기준으로 봅니다. 2025년 7월 1일 입사해서 2026년 6월 30일까지 근무했다면 퇴직일이 2026년 7월 1일이 되어 1년을 채운 것으로 봅니다.</li>
+        <li><strong>중간정산:</strong> 법령에서 정한 사유(무주택자 주택구입, 전세자금 마련, 6개월 이상 요양 등)가 아니면 퇴직금 중간정산은 무효가 될 수 있습니다. 중간정산을 했다면 그 다음 날부터 다시 근속기간을 계산합니다.</li>
+        <li><strong>평균임금에서 빼는 기간:</strong> 수습기간 3개월 이내, 사용자 귀책 휴업, 출산전후휴가, 업무상 부상·질병 요양, 육아휴직, 쟁의행위, 병역 의무 이행, 승인받은 개인 휴업 기간 등은 그 기간과 그 기간에 받은 임금을 산정기간에서 제외합니다.</li>
+        <li><strong>퇴직연금(DC·IRP):</strong> 퇴직연금에 가입된 경우 회사 규정에 따른 운용수익이 더해져 법정 퇴직금과 다를 수 있습니다. 법정 퇴직금은 최소 기준입니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>퇴직소득세 계산 기준표 (2023년 이후 퇴직분)</h2>
+      <p>퇴직소득세는 퇴직금을 한 해 소득으로 보고 과세하지 않고, 근속연수로 나누어 환산한 뒤 다시 근속연수를 곱하는 방식으로 완화합니다. 순서는 <strong>퇴직급여 → 근속연수공제 → 환산급여 → 환산급여공제 → 과세표준 → 기본세율 → 환산산출세액 → 퇴직소득세(÷12×근속연수)</strong>입니다. 근속연수는 1년 미만의 끝수를 1년으로 올려 계산합니다.</p>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr><th>구분</th><th>기간</th><th class="num">공제액</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="4"><b>근속연수공제</b></td><td>5년 이하</td><td class="num">100만 원 × 근속연수</td></tr>
+            <tr><td>5년 초과~10년 이하</td><td class="num">500만 원 + 200만 원 × (근속연수 − 5)</td></tr>
+            <tr><td>10년 초과~20년 이하</td><td class="num">1,500만 원 + 250만 원 × (근속연수 − 10)</td></tr>
+            <tr><td>20년 초과</td><td class="num">4,000만 원 + 300만 원 × (근속연수 − 20)</td></tr>
+            <tr><td rowspan="5"><b>환산급여공제</b></td><td>800만 원 이하</td><td class="num">환산급여 전액</td></tr>
+            <tr><td>800만~7,000만 원 이하</td><td class="num">800만 원 + 초과분 × 60%</td></tr>
+            <tr><td>7,000만~1억 원 이하</td><td class="num">4,520만 원 + 초과분 × 55%</td></tr>
+            <tr><td>1억~3억 원 이하</td><td class="num">6,170만 원 + 초과분 × 45%</td></tr>
+            <tr><td>3억 원 초과</td><td class="num">1억 5,170만 원 + 초과분 × 35%</td></tr>
+            <tr><td><b>기본세율</b></td><td>과세표준</td><td class="num">6% (1,400만 이하) ~ 45% (10억 초과)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>퇴직금을 받을 때 세전 금액이 아니라 세후 금액이 궁금하다면 이 계산기의 <strong>세후 실수령 퇴직금</strong>을 보면 됩니다. 퇴직금을 <strong>IRP(개인형 퇴직연금) 계좌</strong>로 이전하면 퇴직소득세를 바로 떼지 않고 과세를 미룰 수 있고, 나중에 연금으로 나눠 받으면 퇴직소득세를 70~100% 감면받습니다(연금 수령 연차 1~10년 70%, 11~20년 80%, 21년 이상 100%).</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>퇴직금 챙길 때 실전 팁</h2>
+      <div class="tip-grid">
+        <div class="tip"><span class="tip-n">1</span><h3>퇴사일 기준 3개월을 정확히</h3><p>평균임금은 마지막 근무일에서 거꾸로 3개월입니다. 3개월 총일수가 89~92일 사이에서 달라지니 계산기에서 자동 표시된 일수를 확인하세요.</p></div>
+        <div class="tip"><span class="tip-n">2</span><h3>상여금·연차수당은 3/12만</h3><p>연간 상여금 전액을 넣지 말고 ‘최근 1년간 상여금 총액’을 넣어야 3개월분만 가산됩니다. 퇴직으로 새로 생기는 연차수당은 평균임금에서 제외합니다.</p></div>
+        <div class="tip"><span class="tip-n">3</span><h3>통상임금이 더 큰지 확인</h3><p>기본급·고정수당으로 1일 통상임금을 계산해 평균임금보다 크면 그 금액으로 퇴직금이 산정됩니다. 항목별 통상임금 포함 여부는 노무사·고용노동부 1350에 문의하세요.</p></div>
+        <div class="tip"><span class="tip-n">4</span><h3>IRP 이전으로 세금 미루기</h3><p>퇴직금을 IRP로 받으면 원천징수가 이연되고 연금 수령 시 세액이 줄어듭니다. 당장 목돈이 필요하지 않다면 IRP 이전을 검토해 보세요.</p></div>
+        <div class="tip"><span class="tip-n">5</span><h3>퇴직 후 14일 내 지급 확인</h3><p>퇴직일부터 14일이 지나도 퇴직금이 지급되지 않으면 사업장 관할 고용노동청에 진정을 넣을 수 있습니다. 지급 기한 연장은 근로자와 합의가 필요합니다.</p></div>
+        <div class="tip"><span class="tip-n">6</span><h3>퇴직연금 DC형은 매년 정산</h3><p>DC형 퇴직연금은 매년 연간 임금총액의 1/12 이상을 계좌에 납입해야 합니다. 퇴직 전에 적립금과 운용수익을 확인해 보세요.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>주의사항 — 참고용 추정치입니다</h2>
+      <ul>
+        <li><strong>근로기준법상 법정 퇴직금 기준입니다.</strong> 회사 취업규칙·근로계약·단체협약에서 더 유리하게 정한 퇴직급여가 있으면 그 기준이 우선합니다. 퇴직연금(DB·DC) 가입자는 운용수익에 따라 금액이 달라집니다.</li>
+        <li><strong>평균임금 제외기간은 자동 반영되지 않습니다.</strong> 육아휴직·병가·수습기간 등 제외기간이 있으면 3개월 총일수와 임금 총액을 직접 조정하세요.</li>
+        <li><strong>1년 미만 근무는 법정 퇴직금이 없습니다.</strong> 이 계산기는 달력상 1주년을 기준으로 퇴직금 지급 대상을 판정합니다. 1년 미만이어도 회사 규정에 따라 퇴직금을 지급하는 경우가 있습니다.</li>
+        <li><strong>퇴직소득세는 단계별 절사와 세법에 따라 달라질 수 있습니다.</strong> 국세청 홈택스 ‘퇴직소득 세액계산 프로그램’과 회사·금융회사의 실제 원천징수액이 최종 기준입니다. 임원 퇴직소득 한도, 비과세 소득, 2022년 이전 퇴직분은 반영하지 않았습니다.</li>
+        <li><strong>세법 변경 가능:</strong> 2023년 1월 1일 이후 퇴직분에 적용되는 현행 공제표·기본세율을 기준으로 했습니다. 2027년 이후 개정 여부는 시행 시점에 확인이 필요합니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>퇴사일과 마지막 근무일 중 어느 날을 입력하나요?</summary>
+          <div class="faq-a">이 계산기는 마지막으로 근무한 날을 ‘퇴사일’ 칸에 넣도록 되어 있고, 퇴직일은 그다음 날로 봅니다. 고용노동부 퇴직금 계산기도 퇴직일자를 마지막으로 근무한 날의 1일 후 날짜로 적도록 안내합니다. 예를 들어 2026년 12월 18일까지 근무했다면 퇴직일은 12월 19일이고, 재직일수는 입사일부터 12월 18일까지 양 끝을 포함해 셉니다.</div>
+        </details>
+        <details class="faq">
+          <summary>3개월 급여에 상여금과 연차수당은 어떻게 반영되나요?</summary>
+          <div class="faq-a">퇴직 전 3개월간 지급된 임금 총액에 퇴직 전 1년간 지급 사유가 발생한 상여금 총액의 3/12(3개월분)와 이미 지급 사유가 발생한 미사용 연차수당의 3/12을 더한 뒤 3개월 총일수(89~92일)로 나눠 1일 평균임금을 구합니다. 퇴직하면서 처음 발생하는 연차수당은 평균임금에 넣지 않습니다.</div>
+        </details>
+        <details class="faq">
+          <summary>평균임금보다 통상임금이 크면 어떻게 계산하나요?</summary>
+          <div class="faq-a">근로기준법 제2조에 따라 1일 평균임금이 그 근로자의 1일 통상임금보다 적으면 통상임금을 평균임금으로 봅니다. 이 계산기의 ‘1일 통상임금(선택)’ 칸에 값을 넣으면 평균임금과 비교해 큰 금액으로 퇴직금을 계산합니다. 통상임금은 기본급과 고정수당 등을 월 소정근로시간(주 40시간 기준 209시간)으로 나눈 뒤 8시간을 곱해 구하는 경우가 많습니다.</div>
+        </details>
+        <details class="faq">
+          <summary>퇴직금에 붙는 퇴직소득세는 얼마나 되나요?</summary>
+          <div class="faq-a">2023년 1월 1일 이후 퇴직분은 퇴직소득금액에서 근속연수공제를 빼고, 12를 곱해 근속연수로 나눈 환산급여에서 환산급여공제를 뺀 과세표준에 기본세율(6~45%)을 적용한 뒤 다시 12로 나누고 근속연수를 곱해 퇴직소득세를 구합니다. 지방소득세는 퇴직소득세의 10%이고, 소득세가 1,000원 미만이면 징수하지 않습니다. 퇴직금을 IRP 계좌로 받으면 퇴직소득세 원천징수가 이연됩니다.</div>
+        </details>
+        <details class="faq">
+          <summary>1년 미만 근무했거나 주 15시간 미만으로 일하면 퇴직금을 받을 수 없나요?</summary>
+          <div class="faq-a">네. 근로자퇴직급여 보장법상 계속근로기간이 1년 이상이고 4주를 평균으로 주 소정근로시간이 15시간 이상인 근로자에게 법정 퇴직금이 발생합니다. 1년은 달력상 입사일의 1주년을 기준으로 판단하므로 365일을 채웠어도 1주년 전이면 대상이 아닐 수 있습니다. 다만 회사 취업규칙이나 근로계약에서 더 유리하게 정했다면 그 기준에 따릅니다.</div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>연관 계산기</h2>
+      <div class="related">
+        <a class="rel-card" href="salary-net.html"><span class="rel-ico" aria-hidden="true">💰</span><span><b>연봉·월급 실수령액 계산기</b><span>재직 중 월 실수령액과 연간 실수령액 확인</span></span></a>
+        <a class="rel-card" href="weekly-allowance.html"><span class="rel-ico" aria-hidden="true">⏱️</span><span><b>주휴수당·알바 급여 계산기</b><span>아르바이트 퇴직 전 주급·주휴수당 계산</span></span></a>
+        <a class="rel-card" href="utility-split.html"><span class="rel-ico" aria-hidden="true">🧾</span><span><b>자취 공과금 정산기</b><span>퇴거·입주 시 공과금 일할 정산</span></span></a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="fbrand"><img src="favicon.svg" alt="">생활·돈 계산기</div>
+        <p>도시가스·전기요금부터 급여 실수령액·퇴직금·세금까지 — 한국 생활 제도를 기준으로 만든 무료 계산기 모음입니다.</p>
+        <p class="disclaimer">이 사이트의 계산 결과는 공개된 요금표·세법·보험료율을 바탕으로 한 참고용 추정치입니다. 실제 청구 금액과 급여·세금은 한전·도시가스사 고지서, 회사 급여명세서, 국세청·공단 고지가 기준이며, 요금·요율·세법은 변경될 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>난방비·공과금 1탄</h4>
+        <ul>
+          <li><a href="gas-bill.html">도시가스 요금 계산기</a></li>
+          <li><a href="boiler-roi.html">보일러 교체 손익 계산기</a></li>
+          <li><a href="electric-bill.html">전기요금 누진제 계산기</a></li>
+          <li><a href="heating-compare.html">난방 방식별 요금 비교기</a></li>
+          <li><a href="utility-split.html">자취 공과금 정산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>급여·세금 2탄</h4>
+        <ul>
+          <li><a href="salary-net.html">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="severance-pay.html">퇴직금 계산기</a></li>
+          <li><a href="weekly-allowance.html">주휴수당·알바 급여 계산기</a></li>
+          <li><a href="freelancer-tax.html">프리랜서 3.3% 세금 계산기</a></li>
+          <li><a href="vat-calc.html">부가가치세·공급가액 역산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="terms.html">이용약관·면책조항</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2026</span> 생활·돈 계산기 · 모든 계산은 이용자 브라우저에서만 실행되며 입력값을 서버로 전송하지 않습니다.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var joinEl = $('joinDate'), lastEl = $('lastDate'), weeklyEl = $('weekly15');
+  var payEl = $('threeMonthPay'), bonusEl = $('annualBonus'), leaveEl = $('leavePay');
+  var ordEl = $('dailyOrdinary'), periodEl = $('periodDays');
+  var periodManual = false;
+
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    return { y: +m[1], m: +m[2], d: +m[3] };
+  }
+  function dayNum(o) { return Math.floor(Date.UTC(o.y, o.m - 1, o.d) / 86400000); }
+  function fromDayNum(n) {
+    var dt = new Date(n * 86400000);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+  function addMonths(o, delta) {
+    var total = (o.m - 1) + delta;
+    var y = o.y + Math.floor(total / 12);
+    var m = ((total % 12) + 12) % 12 + 1;
+    var lastD = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    return { y: y, m: m, d: Math.min(o.d, lastD) };
+  }
+  function num(el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; }
+  function fmtWonP(n) { return fmtInt(n) + '원'; }
+
+  function calcPeriodDays(last) {
+    var start = addMonths(last, -3);
+    var s = fromDayNum(dayNum(start) + 1);
+    return dayNum(last) - dayNum(s) + 1;
+  }
+  function autoPeriod() {
+    var last = parseDate(lastEl.value);
+    if (!last) return;
+    periodEl.value = calcPeriodDays(last);
+    periodManual = false;
+  }
+
+  function baseTax(base) {
+    if (base <= 14000000) return base * 0.06;
+    if (base <= 50000000) return 840000 + (base - 14000000) * 0.15;
+    if (base <= 88000000) return 6240000 + (base - 50000000) * 0.24;
+    if (base <= 150000000) return 15360000 + (base - 88000000) * 0.35;
+    if (base <= 300000000) return 37060000 + (base - 150000000) * 0.38;
+    if (base <= 500000000) return 94060000 + (base - 300000000) * 0.40;
+    if (base <= 1000000000) return 174060000 + (base - 500000000) * 0.42;
+    return 384060000 + (base - 1000000000) * 0.45;
+  }
+  function severanceDed(years) {
+    if (years <= 5) return 1000000 * years;
+    if (years <= 10) return 5000000 + 2000000 * (years - 5);
+    if (years <= 20) return 15000000 + 2500000 * (years - 10);
+    return 40000000 + 3000000 * (years - 20);
+  }
+  function convDed(conv) {
+    if (conv <= 8000000) return conv;
+    if (conv <= 70000000) return 8000000 + (conv - 8000000) * 0.60;
+    if (conv <= 100000000) return 45200000 + (conv - 70000000) * 0.55;
+    if (conv <= 300000000) return 61700000 + (conv - 100000000) * 0.45;
+    return 151700000 + (conv - 300000000) * 0.35;
+  }
+
+  function render() {
+    var join = parseDate(joinEl.value), last = parseDate(lastEl.value);
+    if (!join || !last) return;
+    var days = dayNum(last) - dayNum(join) + 1;
+    var retired = fromDayNum(dayNum(last) + 1);
+    var anniv = dayNum(addMonths(join, 12));
+    var oneYear = dayNum(retired) >= anniv;
+    var weeklyOk = weeklyEl.checked;
+    var eligible = oneYear && weeklyOk && days > 0;
+
+    var pay = Math.max(0, num(payEl));
+    var bonus = Math.max(0, num(bonusEl));
+    var leave = Math.max(0, num(leaveEl));
+    var period = Math.max(1, Math.round(num(periodEl)));
+    var bonusAdd = bonus * 3 / 12;
+    var leaveAdd = leave * 3 / 12;
+    var totalWage = pay + bonusAdd + leaveAdd;
+    var avg = totalWage / period;
+    var avgCeil = Math.ceil(avg * 100) / 100;
+    var ord = Math.max(0, num(ordEl));
+    var usedOrd = ord > avgCeil;
+    var avgUsed = usedOrd ? ord : avgCeil;
+    var severance = eligible ? Math.round(avgUsed * 30 * days / 365) : 0;
+
+    var years = Math.max(1, Math.ceil(days / 365));
+    var ded = 0, conv = 0, cded = 0, base = 0, convTax = 0, tax = 0, local = 0;
+    if (eligible && severance > 0) {
+      ded = severanceDed(years);
+      var afterDed = Math.max(0, severance - ded);
+      conv = afterDed * 12 / years;
+      cded = convDed(conv);
+      base = Math.max(0, conv - cded);
+      convTax = baseTax(base);
+      tax = Math.floor((convTax / 12 * years) / 10) * 10;
+      if (tax < 1000) tax = 0;
+      local = Math.floor(tax * 0.1 / 10) * 10;
+    }
+    var after = Math.max(0, severance - tax - local);
+
+    $('resSeverance').innerHTML = fmtInt(severance) + '<small>원</small>';
+    var status = '';
+    if (!eligible) {
+      if (days <= 0) status = '퇴사일이 입사일보다 앞서 있습니다. 날짜를 확인하세요.';
+      else if (!weeklyOk) status = '주 15시간 미만(4주 평균)은 법정 퇴직금 지급 대상이 아닙니다.';
+      else status = '계속근로 1년 미만으로 법정 퇴직금 지급 대상이 아닙니다.';
+    }
+    $('resSub').textContent = eligible
+      ? ('재직 ' + fmtInt(days) + '일 · 근속 ' + years + '년 · 1일 평균임금 ' + fmtInt(avgUsed) + '원' + (usedOrd ? ' (통상임금 적용)' : ''))
+      : status;
+    $('resAvg').textContent = eligible ? (fmtInt(avgUsed) + '원') : '–';
+    $('resDays').textContent = (days > 0 ? fmtInt(days) + '일' : '–') + (eligible ? '' : ' (대상 아님)');
+    $('resTax').textContent = eligible ? ('−' + fmtWon(tax)) : '–';
+    $('resLocal').textContent = eligible ? ('−' + fmtWon(local)) : '–';
+    $('resAfter').textContent = eligible ? fmtWon(after) : '–';
+
+    $('bdPay').textContent = fmtWon(pay);
+    $('bdBonusSub').textContent = fmtInt(bonus) + '원 × 3/12';
+    $('bdBonus').textContent = fmtWon(bonusAdd);
+    $('bdLeaveSub').textContent = fmtInt(leave) + '원 × 3/12';
+    $('bdLeave').textContent = fmtWon(leaveAdd);
+    $('bdTotal').textContent = fmtWon(totalWage);
+    $('bdPeriodSub').textContent = '퇴사일 기준 직전 3개월 달력 일수' + (periodManual ? ' (직접 입력)' : ' (자동)');
+    $('bdPeriod').textContent = fmtInt(period) + '일';
+    $('bdAvgSub').textContent = '평균임금 ' + avgCeil.toFixed(2) + '원' + (usedOrd ? ' → 통상임금 ' + fmtInt(ord) + '원 적용' : '');
+    $('bdAvg').textContent = fmtInt(avgUsed) + '원';
+    $('bdDaysSub').textContent = '입사일~마지막 근무일(양 끝 포함)';
+    $('bdDays').textContent = days > 0 ? fmtInt(days) + '일' : '–';
+    $('bdSev').textContent = eligible ? fmtWon(severance) : '0원 (대상 아님)';
+
+    $('txSev').textContent = fmtWon(severance);
+    $('txDedSub').textContent = '근속연수 ' + years + '년 기준';
+    $('txDed').textContent = '−' + fmtWon(ded);
+    $('txConv').textContent = fmtWon(conv);
+    $('txConvDed').textContent = '−' + fmtWon(cded);
+    $('txBase').textContent = fmtWon(base);
+    $('txRateSub').textContent = base <= 14000000 ? '6% 구간' : base <= 50000000 ? '15% 구간' : base <= 88000000 ? '24% 구간' : base <= 150000000 ? '35% 구간' : '38% 이상 구간';
+    $('txCalc').textContent = fmtWon(convTax);
+    $('txTax').textContent = '−' + fmtWon(tax);
+    $('txLocal').textContent = '−' + fmtWon(local);
+    $('txAfter').textContent = fmtWon(after);
+
+    var note = '';
+    if (!eligible) {
+      note = status + ' 회사 규정이나 근로계약에서 별도로 정한 퇴직금이 있으면 그 기준을 확인하세요.';
+    } else if (tax === 0) {
+      note = '근속연수공제·환산급여공제 덕분에 예상 퇴직소득세가 0원입니다. 퇴직급여가 공제액보다 적으면 세금이 없습니다.';
+    } else {
+      note = '퇴직급여를 IRP 계좌로 이전하면 퇴직소득세 ' + fmtWon(tax + local) + '의 원천징수를 미룰 수 있고, 연금으로 나눠 받으면 세액을 70~100% 감면받습니다.';
+    }
+    $('taxNote').querySelector('span:last-child').textContent = note;
+  }
+
+  joinEl.addEventListener('change', render);
+  lastEl.addEventListener('change', function () { autoPeriod(); render(); });
+  lastEl.addEventListener('input', function () { autoPeriod(); render(); });
+  weeklyEl.addEventListener('change', render);
+  [payEl, bonusEl, leaveEl, ordEl].forEach(function (el) { el.addEventListener('input', render); });
+  periodEl.addEventListener('input', function () { periodManual = true; render(); });
+
+  autoPeriod();
+  render();
+})();
+</script>
+</body>
+</html>

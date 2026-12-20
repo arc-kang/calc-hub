@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Google AdSense 크롤러
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://arc-kang.github.io/calc-hub/sitemap.xml
