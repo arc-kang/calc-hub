@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부가가치세(VAT) 10% 공급가액·세액 분리 실무 | 생활·돈 계산기</title>
+<meta name="description" content="부가가치세 10% 기준으로 공급가액·세액·합계금액을 계산하는 방법(합계 ÷ 1.1, 합계 × 1/11), 계약서·세금계산서 작성, 일반과세자와 간이과세자 비교, 신고 일정과 자주 하는 실수, FAQ를 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arc-kang.github.io/calc-hub/guide-vat-basics.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·돈 계산기">
+<meta property="og:title" content="부가가치세(VAT) 10% 공급가액·세액 분리 실무 | 생활·돈 계산기">
+<meta property="og:description" content="부가가치세 10% 기준으로 공급가액·세액·합계금액을 계산하는 방법(합계 ÷ 1.1, 합계 × 1/11), 계약서·세금계산서 작성, 일반과세자와 간이과세자 비교, 신고 일정과 자주 하는 실수, FAQ를 정리했습니다.">
+<meta property="og:url" content="https://arc-kang.github.io/calc-hub/guide-vat-basics.html">
+<meta property="og:image" content="https://arc-kang.github.io/calc-hub/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1c36">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1836538217864485" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-1836538217864485">
+<!-- Google AdSense: 사이트 승인 후 위 ADSENSE_HEAD 자리에 애드센스 스크립트를 넣고, 각 ADSENSE_SLOT_RESULT 위치에 광고 단위를 배치하세요. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "부가가치세(VAT) 10% 공급가액·세액 분리 실무 | 생활·돈 계산기",
+      "description": "부가가치세 10% 기준으로 공급가액·세액·합계금액을 계산하는 방법(합계 ÷ 1.1, 합계 × 1/11), 계약서·세금계산서 작성, 일반과세자와 간이과세자 비교, 신고 일정과 자주 하는 실수, FAQ를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "mainEntityOfPage": "https://arc-kang.github.io/calc-hub/guide-vat-basics.html",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "author": {
+        "@type": "Organization",
+        "name": "생활·돈 계산기"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활·돈 계산기",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://arc-kang.github.io/calc-hub/favicon.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://arc-kang.github.io/calc-hub/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://arc-kang.github.io/calc-hub/guides.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "부가가치세(VAT) 10% 공급가액·세액 분리 실무",
+          "item": ""
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "합계금액에서 공급가액과 부가가치세를 어떻게 나누나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부가가치세율이 10%라면 공급가액 = 합계금액 ÷ 1.1이고, 부가가치세 = 합계금액 × 1/11입니다. 예를 들어 합계금액 1,100,000원이면 공급가액 1,000,000원, 부가가치세 100,000원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공급가액과 합계금액 중 어느 것을 계약서에 적어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사업자 간 거래 계약서에는 보통 공급가액과 부가가치세를 따로 적고 합계금액을 함께 표시합니다. 부가세 포함으로 정했다면 합계금액이 계약금액이 되고, 세금계산서에는 합계금액 ÷ 1.1로 구한 공급가액과 세액을 나누어 적습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자는 부가가치세를 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "간이과세자는 '공급대가 × 업종별 부가가치율 × 10%'로 납부세액을 계산합니다. 매입은 공급대가의 0.5%를 공제받고, 공급대가 4,800만 원 미만이면 납부의무가 면제됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "매출이 4,800만 원을 넘으면 세금계산서를 발급해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "간이과세자라도 직전 연도 공급대가가 4,800만 원 이상이면 세금계산서 발급의무가 생깁니다. 세금계산서를 발급할 때는 일반과세자와 같은 10% 세율을 적용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전자세금계산서는 누가 의무로 발급하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "직전 연도 사업장별 공급가액(과세+면세)이 8,000만 원 이상인 개인사업자는 다음 해 2기부터 전자세금계산서를 의무 발급합니다. 홈택스에서 무료로 발급할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7L2FN32ZH4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7L2FN32ZH4');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="생활·돈 계산기 홈">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>생활·돈 계산기<small>2026~2027년 기준</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="index.html#pay">급여·세금</a>
+      <a href="index.html#realestate">부동산·대출</a>
+      <a href="gas-bill.html">가스비</a>
+      <a href="electric-bill.html">전기요금</a>
+      <a href="guides.html" aria-current="page">가이드</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container page-head">
+    <nav class="crumbs" aria-label="경로">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span><a href="guides.html">가이드</a><span aria-hidden="true">›</span><span aria-current="page">부가가치세(VAT) 10% 공급가액·세액 분리 실무</span>
+    </nav>
+    <h1>부가가치세(VAT) 10% 공급가액·세액 분리 실무</h1>
+    <p class="lead">부가세 포함 금액에서 공급가액과 세액을 나누는 공식, 계약서에 꼭 적어야 할 것, 일반과세자와 간이과세자의 차이를 실무 순서로 정리했습니다.</p>
+    <div class="badges"><span class="badge orange">기준일 2027년 1월 1일</span><span class="badge">읽는 시간 약 6분</span><span class="badge">부가가치세법 10% 기준</span></div>
+  </div>
+
+<article class="container prose">
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>부가가치세 10%, 공급가액과 세액을 나누는 공식</h2>
+<p>부가가치세는 재화나 용역을 공급할 때 붙는 세금으로 세율은 10%입니다. 세금계산서에는 <strong>공급가액</strong>, <strong>부가가치세(세액)</strong>, <strong>합계금액</strong>이 나뉘어 적힙니다. 거래처가 '부가세 포함' 금액을 말하면 공급가액을 다시 역산해야 합니다.</p>
+      <pre class="formula">부가가치세 = 공급가액 × 10%
+합계금액 = 공급가액 × 1.1
+공급가액 = 합계금액 ÷ 1.1
+부가가치세 = 합계금액 × 1/11 (= 합계금액 − 공급가액)</pre>
+      <div class="table-scroll">
+        <table class="ptable">
+          <thead><tr>
+<th class="num">공급가액(부가세 제외)</th>
+<th class="num">부가가치세(10%)</th>
+<th class="num">합계금액(부가세 포함)</th>
+</tr></thead>
+          <tbody>
+            <tr>
+<td class="num">1,000,000원</td>
+<td class="num">100,000원</td>
+<td class="num">1,100,000원</td>
+</tr>
+            <tr>
+<td class="num">5,000,000원</td>
+<td class="num">500,000원</td>
+<td class="num">5,500,000원</td>
+</tr>
+            <tr>
+<td class="num">10,000,000원</td>
+<td class="num">1,000,000원</td>
+<td class="num">11,000,000원</td>
+</tr>
+            <tr>
+<td class="num">50,000,000원</td>
+<td class="num">5,000,000원</td>
+<td class="num">55,000,000원</td>
+</tr>
+            <tr>
+<td class="num">100,000,000원</td>
+<td class="num">10,000,000원</td>
+<td class="num">110,000,000원</td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+      <p>반대로 합계금액 1,100,000원에서 거꾸로 계산하면 공급가액 1,000,000원, 부가가치세 100,000원입니다. 합계금액 1,000,000원이면 공급가액 909,091원, 부가가치세 90,909원입니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>계약서에 '부가세 포함'인지 반드시 적으세요</h2>
+<p>같은 '1,000만 원'이라도 부가세 별도와 부가세 포함은 금액이 크게 달라집니다. 부가세 별도 1,000만 원이면 총 1,100만 원을 받고, 부가세 포함 1,000만 원이면 공급가액은 909만 1천 원으로 줄어듭니다. 공급가액 기준 약 91만 원, 통장에 들어오는 금액 기준 100만 원 차이입니다.</p>
+      <p>사업자 간 거래 계약서에는 보통 공급가액과 부가가치세를 따로 적고 합계금액을 함께 표시합니다. 소비자가격처럼 부가세 포함으로 정한 경우에는 합계금액이 계약금액이므로, 세금계산서에는 합계금액 ÷ 1.1로 구한 공급가액과 세액을 나누어 적습니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>세금계산서·신고 일정</h2>
+<div class="table-scroll">
+        <table class="ptable">
+          <thead><tr>
+<th>구분</th>
+<th>일반과세자</th>
+<th>간이과세자</th>
+</tr></thead>
+          <tbody>
+            <tr>
+<td>납부세액 계산</td>
+<td>매출세액 − 매입세액</td>
+<td>공급대가 × 업종별 부가가치율 × 10%</td>
+</tr>
+            <tr>
+<td>매입 공제</td>
+<td>매입세액 전액</td>
+<td>매입 공급대가의 0.5%</td>
+</tr>
+            <tr>
+<td>확정신고</td>
+<td>1월 25일 · 7월 25일</td>
+<td>다음 해 1월 25일</td>
+</tr>
+            <tr>
+<td>전자세금계산서 의무</td>
+<td>직전 연도 공급가액 8,000만 원 이상 개인사업자</td>
+<td>직전 연도 공급대가 4,800만 원 이상이면 세금계산서 발급의무</td>
+</tr>
+            <tr>
+<td>기준금액</td>
+<td>—</td>
+<td>공급대가 1억 400만 원 미만이면 간이과세자, 4,800만 원 미만이면 납부의무 면제</td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+      <p>간이과세자의 업종별 부가가치율은 소매·음식점업 15%, 제조업·농림어업 20%, 숙박업 25%, 건설·운수창고·정보통신·기타 서비스업 30%, 금융·보험·전문과학기술·사업지원·부동산 관련 서비스업 40%입니다. 예를 들어 공급가액 5,000만 원(부가세 포함 5,500만 원)을 업종별 부가가치율 30%인 간이과세자로 가정하면 참고 납부세액은 165만 원입니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>실무에서 자주 틀리는 것 5가지</h2>
+<div class="tip-grid">
+        <div class="tip"><span class="tip-n">1</span><h3>합계금액 전부를 매출로 잡기</h3><p>부가세 포함 금액을 받았다면 그 안에 부가세가 들어 있습니다. 합계금액 ÷ 1.1로 공급가액을 나눠야 매출과 세금이 맞습니다.</p></div>
+        <div class="tip"><span class="tip-n">2</span><h3>계약서에 부가세 포함 여부 누락</h3><p>견적·계약 단계에서 부가세 별도인지 포함인지 적지 않으면 나중에 금액 다툼이 생깁니다.</p></div>
+        <div class="tip"><span class="tip-n">3</span><h3>매입세금계산서 누락</h3><p>일반과세자는 매입세액 전액을, 간이과세자는 매입 공급대가의 0.5%를 공제받습니다. 카드매출전표·현금영수증도 요건을 갖추면 공제 대상입니다.</p></div>
+        <div class="tip"><span class="tip-n">4</span><h3>간이과세 기준 기간 혼동</h3><p>간이과세 여부는 직전 연도 공급대가로 판정하고, 납부의무 면제·세금계산서 발급 기준 4,800만 원은 해당 과세기간 기준입니다. 기준 기간이 다릅니다.</p></div>
+        <div class="tip"><span class="tip-n">5</span><h3>10원 미만 절사·반올림 차이</h3><p>계산은 원 단위 반올림이지만 실제 세금계산서는 거래처나 홈택스 작성 방식에 따라 10원 미만 절사 등으로 1~10원 차이가 날 수 있습니다.</p></div>
+      </div>
+      <p>공급가액과 합계금액 전환, 간이과세자 참고 세액은 <a href="vat-calc.html" style="color:var(--accent);font-weight:700;">부가가치세·공급가액 역산기</a>에서 바로 계산할 수 있습니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>합계금액에서 공급가액과 부가가치세를 어떻게 나누나요?</summary>
+          <div class="faq-a">부가가치세율이 10%라면 공급가액 = 합계금액 ÷ 1.1이고, 부가가치세 = 합계금액 × 1/11입니다. 예를 들어 합계금액 1,100,000원이면 공급가액 1,000,000원, 부가가치세 100,000원입니다.</div>
+        </details>
+        <details class="faq">
+          <summary>공급가액과 합계금액 중 어느 것을 계약서에 적어야 하나요?</summary>
+          <div class="faq-a">사업자 간 거래 계약서에는 보통 공급가액과 부가가치세를 따로 적고 합계금액을 함께 표시합니다. 부가세 포함으로 정했다면 합계금액이 계약금액이 되고, 세금계산서에는 합계금액 ÷ 1.1로 구한 공급가액과 세액을 나누어 적습니다.</div>
+        </details>
+        <details class="faq">
+          <summary>간이과세자는 부가가치세를 어떻게 계산하나요?</summary>
+          <div class="faq-a">간이과세자는 '공급대가 × 업종별 부가가치율 × 10%'로 납부세액을 계산합니다. 매입은 공급대가의 0.5%를 공제받고, 공급대가 4,800만 원 미만이면 납부의무가 면제됩니다.</div>
+        </details>
+        <details class="faq">
+          <summary>매출이 4,800만 원을 넘으면 세금계산서를 발급해야 하나요?</summary>
+          <div class="faq-a">간이과세자라도 직전 연도 공급대가가 4,800만 원 이상이면 세금계산서 발급의무가 생깁니다. 세금계산서를 발급할 때는 일반과세자와 같은 10% 세율을 적용합니다.</div>
+        </details>
+        <details class="faq">
+          <summary>전자세금계산서는 누가 의무로 발급하나요?</summary>
+          <div class="faq-a">직전 연도 사업장별 공급가액(과세+면세)이 8,000만 원 이상인 개인사업자는 다음 해 2기부터 전자세금계산서를 의무 발급합니다. 홈택스에서 무료로 발급할 수 있습니다.</div>
+        </details>
+      </div>
+
+      <div class="note"><span aria-hidden="true">ℹ️</span><span><b>참고용 안내</b> — 이 글은 부가가치세법 제30조(세율 10%), 같은 법 시행령 제111조(간이과세) 등 2026년 12월 기준 시행 법령을 바탕으로 한 참고용 정리입니다. 실제 신고·납부 세액은 국세청 홈택스 신고 결과와 세무서 안내를 확인하세요.</span></div>
+      <p class="updated">기준일: 2027년 1월 1일 · 작성·검토: 생활·돈 계산기</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>관련 계산기·가이드</h2>
+      <div class="related">
+        <a class="rel-card" href="vat-calc.html"><span class="rel-ico" aria-hidden="true">🧮</span><span><b>부가가치세·공급가액 역산기</b><span>공급가액↔합계금액 전환과 간이과세 비교</span></span></a>
+        <a class="rel-card" href="freelancer-tax.html"><span class="rel-ico" aria-hidden="true">💼</span><span><b>프리랜서 3.3% 세금 계산기</b><span>원천징수 역산과 실수령액</span></span></a>
+        <a class="rel-card" href="guide-freelancer-tax.html"><span class="rel-ico" aria-hidden="true">💼</span><span><b>프리랜서 3.3% 원천징수와 종합소득세</b><span>연 수입별 환급·추가납부 비교</span></span></a>
+        <a class="rel-card" href="salary-net.html"><span class="rel-ico" aria-hidden="true">💰</span><span><b>연봉·월급 실수령액 계산기</b><span>4대보험·근로소득세 공제 후 실수령액</span></span></a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="fbrand"><img src="favicon.svg" alt="">생활·돈 계산기</div>
+        <p>도시가스·전기요금부터 급여 실수령액·퇴직금·세금까지 — 한국 생활 제도를 기준으로 만든 무료 계산기 모음입니다.</p>
+        <p class="disclaimer">이 사이트의 계산 결과는 공개된 요금표·세법·보험료율을 바탕으로 한 참고용 추정치입니다. 실제 청구 금액과 급여·세금은 한전·도시가스사 고지서, 회사 급여명세서, 국세청·공단 고지가 기준이며, 요금·요율·세법은 변경될 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>난방비·공과금 1탄</h4>
+        <ul>
+          <li><a href="gas-bill.html">도시가스 요금 계산기</a></li>
+          <li><a href="boiler-roi.html">보일러 교체 손익 계산기</a></li>
+          <li><a href="electric-bill.html">전기요금 누진제 계산기</a></li>
+          <li><a href="heating-compare.html">난방 방식별 요금 비교기</a></li>
+          <li><a href="utility-split.html">자취 공과금 정산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>급여·세금 2탄</h4>
+        <ul>
+          <li><a href="salary-net.html">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="severance-pay.html">퇴직금 계산기</a></li>
+          <li><a href="weekly-allowance.html">주휴수당·알바 급여 계산기</a></li>
+          <li><a href="freelancer-tax.html">프리랜서 3.3% 세금 계산기</a></li>
+          <li><a href="vat-calc.html">부가가치세·공급가액 역산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>부동산·대출 3탄</h4>
+        <ul>
+          <li><a href="jeonse-ratio.html">전월세 전환율·월세 환산</a></li>
+          <li><a href="brokerage-fee.html">부동산 중개보수 계산기</a></li>
+          <li><a href="loan-interest.html">대출 이자·상환방식 비교</a></li>
+          <li><a href="dsr-calc.html">DSR 간이 계산기</a></li>
+          <li><a href="acquisition-tax.html">주택 취득세·부대비용</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="guides.html">가이드·아티클</a></li>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="contact.html">문의·오류 제보</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="terms.html">이용약관·면책조항</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2026</span> 생활·돈 계산기 · 모든 계산은 이용자 브라우저에서만 실행되며 입력값을 서버로 전송하지 않습니다.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+</body>
+</html>

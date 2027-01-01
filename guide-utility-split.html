@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>원룸·오피스텔·룸메이트 공과금 공정하게 나누는 기준 (일할 vs N빵) | 생활·돈 계산기</title>
+<meta name="description" content="원룸·오피스텔·셰어하우스에서 전기·가스·수도·인터넷 요금을 거주일수 비례(일할)와 N빵으로 나누는 공식, 항목별 권장 기준, 검침일이 다를 때 처리, 분쟁 없는 정산 팁과 FAQ를 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arc-kang.github.io/calc-hub/guide-utility-split.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·돈 계산기">
+<meta property="og:title" content="원룸·오피스텔·룸메이트 공과금 공정하게 나누는 기준 (일할 vs N빵) | 생활·돈 계산기">
+<meta property="og:description" content="원룸·오피스텔·셰어하우스에서 전기·가스·수도·인터넷 요금을 거주일수 비례(일할)와 N빵으로 나누는 공식, 항목별 권장 기준, 검침일이 다를 때 처리, 분쟁 없는 정산 팁과 FAQ를 정리했습니다.">
+<meta property="og:url" content="https://arc-kang.github.io/calc-hub/guide-utility-split.html">
+<meta property="og:image" content="https://arc-kang.github.io/calc-hub/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1c36">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1836538217864485" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-1836538217864485">
+<!-- Google AdSense: 사이트 승인 후 위 ADSENSE_HEAD 자리에 애드센스 스크립트를 넣고, 각 ADSENSE_SLOT_RESULT 위치에 광고 단위를 배치하세요. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "원룸·오피스텔·룸메이트 공과금 공정하게 나누는 기준 (일할 vs N빵) | 생활·돈 계산기",
+      "description": "원룸·오피스텔·셰어하우스에서 전기·가스·수도·인터넷 요금을 거주일수 비례(일할)와 N빵으로 나누는 공식, 항목별 권장 기준, 검침일이 다를 때 처리, 분쟁 없는 정산 팁과 FAQ를 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "mainEntityOfPage": "https://arc-kang.github.io/calc-hub/guide-utility-split.html",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "author": {
+        "@type": "Organization",
+        "name": "생활·돈 계산기"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활·돈 계산기",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://arc-kang.github.io/calc-hub/favicon.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://arc-kang.github.io/calc-hub/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://arc-kang.github.io/calc-hub/guides.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "원룸·오피스텔·룸메이트 공과금 공정하게 나누는 기준",
+          "item": ""
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "입주일과 퇴거일도 거주 일수에 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 입주일과 퇴거일을 모두 거주 일수에 포함합니다(예: 11월 1일 입주~11월 30일 퇴거 = 30일). 실제 정산에서는 '입주일 포함, 퇴거일 제외'처럼 관행이 다를 수 있으니 룸메이트와 기준을 먼저 맞추세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "N빵과 일할 계산 중 무엇이 공평한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "모두 같은 기간 내내 거주했다면 결과가 같습니다. 중간에 입주하거나 먼저 나가는 사람이 있으면 전기·가스·수도는 거주일수 비례가 공평하고, 인터넷·TV 수신료처럼 고정비는 N빵이 자연스럽습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "검침일이 월초·월말과 다르면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고지서에 적힌 사용 기간을 정산 기간에 그대로 넣으세요. 예를 들어 11월 5일~12월 4일 사용분이라면 그 날짜를 정산 기간으로 잡고, 각자의 입주일·퇴거일도 같은 달력 기준으로 넣으면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한 명이 중간에 나가고 새 사람이 들어왔는데 어떻게 입력하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "나간 사람과 새로 들어온 사람을 각각 한 줄씩 추가하고 각자의 입주일·퇴거일을 넣으면 됩니다. 거주일수 비례 모드에서 '내 거주일수 ÷ 전체 거주일수 합'으로 자동 배분됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "나눈 금액에 1원 단위 차이가 생기면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원 단위로 반올림한 뒤 생긴 차액은 첫 번째 사람의 금액에서 조정해 합계가 총액과 정확히 맞도록 합니다. 계산 결과 아래 안내에 어느 사람에게 차액이 조정됐는지 표시됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7L2FN32ZH4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7L2FN32ZH4');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="생활·돈 계산기 홈">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>생활·돈 계산기<small>2026~2027년 기준</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="index.html#pay">급여·세금</a>
+      <a href="index.html#realestate">부동산·대출</a>
+      <a href="gas-bill.html">가스비</a>
+      <a href="electric-bill.html">전기요금</a>
+      <a href="guides.html" aria-current="page">가이드</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container page-head">
+    <nav class="crumbs" aria-label="경로">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span><a href="guides.html">가이드</a><span aria-hidden="true">›</span><span aria-current="page">원룸·오피스텔·룸메이트 공과금 공정하게 나누는 기준</span>
+    </nav>
+    <h1>원룸·오피스텔·룸메이트 공과금 공정하게 나누는 기준</h1>
+    <p class="lead">중간에 입주하거나 나간 사람이 있을 때 공과금을 어떻게 나눠야 공평할까요. 일할 계산과 N빵의 차이, 항목별 기준과 정산 문구까지 정리했습니다.</p>
+    <div class="badges"><span class="badge orange">기준일 2027년 1월 1일</span><span class="badge">읽는 시간 약 6분</span><span class="badge">일할 계산·N빵 비교</span></div>
+  </div>
+
+<article class="container prose">
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>일할 계산과 N빵, 무엇이 다른가</h2>
+<p>자취방·원룸·셰어하우스에서 공과금을 나누는 방법은 크게 두 가지입니다. <strong>N빵(균등 분할)</strong>은 총액을 인원수로 똑같이 나누는 것이고, <strong>일할 계산(거주일수 비례)</strong>은 중간에 입주하거나 먼저 나간 사람의 날짜를 반영해 나누는 방식입니다.</p>
+      <pre class="formula">정산 기간 일수 = 종료일 − 시작일 + 1 (첫날·마지막 날 모두 포함)
+거주 일수 = 정산 기간과 입주일~퇴거일이 겹치는 날짜 수
+개인 부담 비율 = 내 거주일수 ÷ 전체 인원의 거주일수 합
+개인 부담액 = 총 공과금 × 개인 부담 비율</pre>
+      <p>예를 들어 11월 1일~30일(30일) 정산에서 A와 B는 한 달 내내 살고 C가 11월 16일에 입주했다면 C의 거주일수는 15일입니다. 전체 거주일수 합은 30+30+15=75일이므로 부담 비율은 A 40%, B 40%, C 20%가 됩니다. 공과금 합계가 12만 원이면 A·B는 각 48,000원, C는 24,000원입니다. 같은 조건을 N빵으로 나누면 세 사람이 각 40,000원씩 내게 됩니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>항목별로 나누는 기준</h2>
+<div class="table-scroll">
+        <table class="ptable">
+          <thead><tr>
+<th>항목</th>
+<th>성격</th>
+<th>권장 기준</th>
+</tr></thead>
+          <tbody>
+            <tr>
+<td>전기요금·도시가스</td>
+<td>매일 쓰는 사용량 요금, 검침 기간 기준</td>
+<td>거주일수 비례(일할) 또는 사용량 비례</td>
+</tr>
+            <tr>
+<td>수도요금</td>
+<td>사용량이 적고 변동이 크지 않음</td>
+<td>일할 또는 N빵 모두 무난</td>
+</tr>
+            <tr>
+<td>인터넷·TV 수신료</td>
+<td>쓰든 안 쓰든 매달 같은 고정비</td>
+<td>인원수대로 N빵</td>
+</tr>
+            <tr>
+<td>관리비</td>
+<td>복도 청소·엘리베이터 등 공용 비용</td>
+<td>세대 수·면적·인원 기준(건물 규정에 따름)</td>
+</tr>
+            <tr>
+<td>공용 생필품·배달비</td>
+<td>함께 쓴 비용</td>
+<td>N빵 또는 쓴 사람 기준</td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+      <p>실제 정산에서는 전기·가스는 일할, 인터넷은 N빵처럼 섞어 쓰는 경우가 많습니다. 계약서나 평소 약속이 있으면 그것이 우선이고, 없다면 전체를 일할로 계산한 뒤 인터넷 요금만 따로 떼어 인원수대로 나누는 방법이 간단합니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>오피스텔·원룸에서 특히 자주 생기는 문제</h2>
+<ul>
+        <li><strong>관리비에 전기·수도·가스가 포함된 경우</strong> — 정액 관리비인지, 사용량에 따라 추가되는지 관리비 명세서로 확인합니다. 정액에 포함된 항목을 또 나누면 이중 부담이 됩니다.</li>
+        <li><strong>공용 전기</strong> — 복도·주차장 전등은 세대별 사용량이 아닌 관리비로 나오는 경우가 많으니 공과금 항목에서 빼고 관리비 규정을 따릅니다.</li>
+        <li><strong>계약 명의자 한 명에 몰리는 문제</strong> — 가능하면 전기·가스·인터넷을 각자 이름으로 돌아가며 계약하거나, 낸 내역을 메모해 두세요.</li>
+        <li><strong>중간 입주·퇴거</strong> — 입주일·퇴거일과 계량기 지침을 사진으로 남겨 두면 분쟁이 줄어듭니다.</li>
+        <li><strong>보증금·공과금 미납</strong> — 퇴거 시 정산할 공과금과 반환할 보증금을 계약서에 적어 두는 것이 안전합니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>검침일이 달력 월과 다를 때</h2>
+<p>한국전력·도시가스 고지서의 사용 기간은 달력 월(1일~말일)과 다를 수 있습니다. 예를 들어 매달 5일에 검침하는 집의 11월 고지서는 11월 5일~12월 4일 사용분입니다. 이때는 고지서에 적힌 사용 기간을 그대로 정산 기간에 넣고, 각자의 입주일·퇴거일도 같은 날짜 기준으로 넣으면 됩니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>분쟁 없이 정산하는 6가지 팁</h2>
+<div class="tip-grid">
+        <div class="tip"><span class="tip-n">1</span><h3>입·퇴거일 기준을 먼저 합의</h3><p>입주일 포함·퇴거일 제외처럼 관행이 다릅니다. 계산기는 둘 다 포함하므로 다른 기준을 쓰기로 했다면 하루 차이를 미리 말해 두세요.</p></div>
+        <div class="tip"><span class="tip-n">2</span><h3>고지서 원본을 함께 공유</h3><p>금액을 말로만 전하지 말고 고지서 화면이나 PDF를 같이 보내세요. 사용 기간과 합계가 보이면 설명이 쉬워집니다.</p></div>
+        <div class="tip"><span class="tip-n">3</span><h3>공과금 계약 명의 분산</h3><p>한 사람에게 몰리지 않게 나누고, 낸 내역을 기록해 두세요.</p></div>
+        <div class="tip"><span class="tip-n">4</span><h3>월초 정산·예치금 활용</h3><p>전월 사용분을 다음 달 초에 정산하는 루틴을 정하거나 일정 금액을 예치금으로 모아 두세요.</p></div>
+        <div class="tip"><span class="tip-n">5</span><h3>계량기 사진·메모</h3><p>입주일·퇴거일 계량기 지침 사진은 중간 정산의 근거가 됩니다.</p></div>
+        <div class="tip"><span class="tip-n">6</span><h3>반올림 차액은 투명하게</h3><p>원 단위 차이는 어느 사람에게 붙였는지 함께 공유하세요.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>카톡으로 보내는 정산 문구 예시</h2>
+<pre class="formula">11월 공과금 정산 (11/1~11/30, 30일 거주일수 비례)
+전기 45,000 + 도시가스 35,000 + 수도 12,000 + 인터넷 22,000 = 114,000원
+A 30일 → 45,600원 / B 30일 → 45,600원 / C 15일 → 22,800원
+입금 계좌: (각자 기재)</pre>
+      <p>실제 금액은 <a href="utility-split.html" style="color:var(--accent);font-weight:700;">원룸·자취 공과금 정산기</a>에 고지서 금액과 날짜를 넣어 계산하고, 나온 정산 문구를 그대로 복사해 보낼 수 있습니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>입주일과 퇴거일도 거주 일수에 포함되나요?</summary>
+          <div class="faq-a">이 계산기는 입주일과 퇴거일을 모두 거주 일수에 포함합니다(예: 11월 1일 입주~11월 30일 퇴거 = 30일). 실제 정산에서는 '입주일 포함, 퇴거일 제외'처럼 관행이 다를 수 있으니 룸메이트와 기준을 먼저 맞추세요.</div>
+        </details>
+        <details class="faq">
+          <summary>N빵과 일할 계산 중 무엇이 공평한가요?</summary>
+          <div class="faq-a">모두 같은 기간 내내 거주했다면 결과가 같습니다. 중간에 입주하거나 먼저 나가는 사람이 있으면 전기·가스·수도는 거주일수 비례가 공평하고, 인터넷·TV 수신료처럼 고정비는 N빵이 자연스럽습니다.</div>
+        </details>
+        <details class="faq">
+          <summary>검침일이 월초·월말과 다르면 어떻게 하나요?</summary>
+          <div class="faq-a">고지서에 적힌 사용 기간을 정산 기간에 그대로 넣으세요. 예를 들어 11월 5일~12월 4일 사용분이라면 그 날짜를 정산 기간으로 잡고, 각자의 입주일·퇴거일도 같은 달력 기준으로 넣으면 됩니다.</div>
+        </details>
+        <details class="faq">
+          <summary>한 명이 중간에 나가고 새 사람이 들어왔는데 어떻게 입력하나요?</summary>
+          <div class="faq-a">나간 사람과 새로 들어온 사람을 각각 한 줄씩 추가하고 각자의 입주일·퇴거일을 넣으면 됩니다. 거주일수 비례 모드에서 '내 거주일수 ÷ 전체 거주일수 합'으로 자동 배분됩니다.</div>
+        </details>
+        <details class="faq">
+          <summary>나눈 금액에 1원 단위 차이가 생기면 어떻게 하나요?</summary>
+          <div class="faq-a">원 단위로 반올림한 뒤 생긴 차액은 첫 번째 사람의 금액에서 조정해 합계가 총액과 정확히 맞도록 합니다. 계산 결과 아래 안내에 어느 사람에게 차액이 조정됐는지 표시됩니다.</div>
+        </details>
+      </div>
+
+      <div class="note"><span aria-hidden="true">ℹ️</span><span><b>참고용 안내</b> — 공과금 배분에 법정 기준은 없으며, 임대차 계약이나 함께 사는 사람들 사이의 약정이 우선합니다. 이 글의 계산 예시는 이해를 돕기 위한 참고값이며, 실제 금액은 고지서와 계약 조건을 확인하세요.</span></div>
+      <p class="updated">기준일: 2027년 1월 1일 · 작성·검토: 생활·돈 계산기</p>
+    </section>
+
+    <section>
+      <h2><span class="h2-mark" aria-hidden="true"></span>관련 계산기·가이드</h2>
+      <div class="related">
+        <a class="rel-card" href="utility-split.html"><span class="rel-ico" aria-hidden="true">🧾</span><span><b>원룸·자취 공과금 정산기</b><span>일할·N빵 계산과 카톡 정산 문구</span></span></a>
+        <a class="rel-card" href="electric-bill.html"><span class="rel-ico" aria-hidden="true">⚡</span><span><b>전기요금 누진제 계산기</b><span>고지서 전기요금이 맞는지 확인</span></span></a>
+        <a class="rel-card" href="gas-bill.html"><span class="rel-ico" aria-hidden="true">🔥</span><span><b>도시가스 요금 계산기</b><span>겨울 가스비가 맞게 나왔는지 점검</span></span></a>
+        <a class="rel-card" href="heating-compare.html"><span class="rel-ico" aria-hidden="true">🌡️</span><span><b>난방 방식별 요금 비교기</b><span>자취방 난방 방식별 비용 비교</span></span></a>
+        <a class="rel-card" href="guide-electric-tier.html"><span class="rel-ico" aria-hidden="true">⚡</span><span><b>전기요금 누진제 구간 이해와 절약법</b><span>200·400kWh 경계와 계절별 절약</span></span></a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="fbrand"><img src="favicon.svg" alt="">생활·돈 계산기</div>
+        <p>도시가스·전기요금부터 급여 실수령액·퇴직금·세금까지 — 한국 생활 제도를 기준으로 만든 무료 계산기 모음입니다.</p>
+        <p class="disclaimer">이 사이트의 계산 결과는 공개된 요금표·세법·보험료율을 바탕으로 한 참고용 추정치입니다. 실제 청구 금액과 급여·세금은 한전·도시가스사 고지서, 회사 급여명세서, 국세청·공단 고지가 기준이며, 요금·요율·세법은 변경될 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>난방비·공과금 1탄</h4>
+        <ul>
+          <li><a href="gas-bill.html">도시가스 요금 계산기</a></li>
+          <li><a href="boiler-roi.html">보일러 교체 손익 계산기</a></li>
+          <li><a href="electric-bill.html">전기요금 누진제 계산기</a></li>
+          <li><a href="heating-compare.html">난방 방식별 요금 비교기</a></li>
+          <li><a href="utility-split.html">자취 공과금 정산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>급여·세금 2탄</h4>
+        <ul>
+          <li><a href="salary-net.html">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="severance-pay.html">퇴직금 계산기</a></li>
+          <li><a href="weekly-allowance.html">주휴수당·알바 급여 계산기</a></li>
+          <li><a href="freelancer-tax.html">프리랜서 3.3% 세금 계산기</a></li>
+          <li><a href="vat-calc.html">부가가치세·공급가액 역산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>부동산·대출 3탄</h4>
+        <ul>
+          <li><a href="jeonse-ratio.html">전월세 전환율·월세 환산</a></li>
+          <li><a href="brokerage-fee.html">부동산 중개보수 계산기</a></li>
+          <li><a href="loan-interest.html">대출 이자·상환방식 비교</a></li>
+          <li><a href="dsr-calc.html">DSR 간이 계산기</a></li>
+          <li><a href="acquisition-tax.html">주택 취득세·부대비용</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="guides.html">가이드·아티클</a></li>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="contact.html">문의·오류 제보</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="terms.html">이용약관·면책조항</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2026</span> 생활·돈 계산기 · 모든 계산은 이용자 브라우저에서만 실행되며 입력값을 서버로 전송하지 않습니다.</div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+</body>
+</html>
